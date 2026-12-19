@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="lo" class="dark antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050609" />
+  <title>XO CONNECT — ສູນຄວບຄຸມກາງ (CENTRAL ADMIN)</title>
+
+  <!-- Google Fonts: Noto Sans Lao, Inter, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Lao"', '"Inter"', '"Plus Jakarta Sans"', 'sans-serif'],
+            num: ['"Plus Jakarta Sans"', '"Inter"', '"Noto Sans Lao"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            accent: {
+              400: '#FF5C7C',
+              500: '#FF375F',
+              600: '#E11D48',
+              700: '#BE123C'
+            },
+            tealx: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0D9488'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       LIQUID GLASS DESIGN SYSTEM — OPTIMIZED FOR GALAXY A55 (EXYNOS 1480)
+       Single scoped backdrop-filter ONLY on fixed chrome & modals.
+       Scrolling cards use crisp translucent surfaces with specular rim edges.
+       ========================================================================== */
+    :root {
+      --bg-app: #F1F3F8;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --bg-elevated: rgba(240, 243, 249, 0.92);
+      --border-subtle: rgba(15, 23, 42, 0.085);
+      --text-primary: #0B1020;
+      --text-secondary: rgba(15, 23, 42, 0.62);
+      --accent: #E11D48;
+      --accent-soft: rgba(225, 29, 72, 0.12);
+      --shadow-card: 0 12px 28px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --rim-card: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -0.5px 0 rgba(15, 23, 42, 0.05);
+
+      --chrome-bg: rgba(255, 255, 255, 0.72);
+      --chrome-border: rgba(255, 255, 255, 0.88);
+      --chrome-shadow:
+        inset 0 1.2px 0.6px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
+        0 0 0 0.6px rgba(15, 23, 42, 0.08),
+        0 18px 36px -12px rgba(15, 23, 42, 0.18);
+
+      --pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.66) 100%);
+      --pill-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.07),
+        0 0 0 0.5px rgba(15, 23, 42, 0.08),
+        0 6px 16px -4px rgba(15, 23, 42, 0.14);
+
+      --blur-amount: 14px;
+      --spring: cubic-bezier(0.24, 1.32, 0.5, 1);
+      --decel: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    html.dark {
+      --bg-app: #050609;
+      --bg-card: rgba(18, 20, 27, 0.90);
+      --bg-elevated: rgba(28, 31, 41, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(226, 232, 240, 0.62);
+      --accent: #FF375F;
+      --accent-soft: rgba(255, 55, 95, 0.16);
+      --shadow-card: 0 16px 34px -14px rgba(0, 0, 0, 0.80), 0 2px 8px rgba(0, 0, 0, 0.45);
+      --rim-card: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -0.5px 0 rgba(255, 255, 255, 0.03);
+
+      --chrome-bg: rgba(16, 18, 25, 0.66);
+      --chrome-border: rgba(255, 255, 255, 0.16);
+      --chrome-shadow:
+        inset 0 1.2px 0.8px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0.8px rgba(255, 255, 255, 0.08),
+        0 0 0 0.6px rgba(255, 255, 255, 0.06),
+        0 20px 42px -12px rgba(0, 0, 0, 0.85);
+
+      --pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.12) 100%);
+      --pill-shadow:
+        inset 0 1.4px 1px rgba(255, 255, 255, 0.52),
+        inset 0 -1.2px 1.2px rgba(255, 255, 255, 0.16),
+        0 0 0 0.6px rgba(255, 255, 255, 0.20),
+        0 8px 20px -6px rgba(0, 0, 0, 0.68);
+    }
+
+    html {
+      background-color: var(--bg-app);
+      color-scheme: dark;
+    }
+    html:not(.dark) { color-scheme: light; }
+
+    body {
+      font-family: 'Noto Sans Lao', 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.26s var(--decel), color 0.22s ease;
+    }
+
+    /* Atmospheric radial bloom (pure CSS gradient — zero GPU blur cost) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(52% 42% at 14% 0%, rgba(255, 55, 95, 0.10) 0%, transparent 72%),
+        radial-gradient(48% 38% at 92% 4%, rgba(20, 184, 166, 0.09) 0%, transparent 70%),
+        radial-gradient(42% 38% at 62% 100%, rgba(56, 189, 248, 0.06) 0%, transparent 72%);
+    }
+    html:not(.dark) body::before {
+      background:
+        radial-gradient(52% 42% at 14% 0%, rgba(225, 29, 72, 0.08) 0%, transparent 72%),
+        radial-gradient(48% 38% at 92% 4%, rgba(13, 148, 136, 0.09) 0%, transparent 70%);
+    }
+
+    .app-layer { position: relative; z-index: 1; }
+
+    /* Non-blurring high-FPS surface cards */
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--rim-card), var(--shadow-card);
+      transition: border-color 0.2s ease, background-color 0.22s ease, transform 0.22s var(--spring);
+    }
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    html:not(.dark) .surface-elevated {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+
+    /* Scoped Liquid Glass chrome (fixed bars & modal shells only) */
+    .glass-chrome {
+      background-color: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      box-shadow: var(--chrome-shadow);
+    }
+    html:not(.perf-mode) .glass-chrome {
+      backdrop-filter: blur(var(--blur-amount)) saturate(1.65);
+      -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(1.65);
+    }
+    html.perf-mode .glass-chrome {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background-color: rgba(18, 20, 27, 0.96);
+    }
+    html.perf-mode:not(.dark) .glass-chrome {
+      background-color: rgba(255, 255, 255, 0.96);
+    }
+
+    /* Refractive highlight line across top edge of Liquid Glass bars */
+    .glass-rim {
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-rim::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      background: linear-gradient(155deg, rgba(255,255,255,0.48) 0%, rgba(45,212,191,0.16) 28%, rgba(255,255,255,0.08) 56%, rgba(255,55,95,0.18) 82%, rgba(255,255,255,0.34) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0.72;
+    }
+    html:not(.dark) .glass-rim::before {
+      background: linear-gradient(155deg, rgba(255,255,255,1) 0%, rgba(14,165,233,0.18) 32%, rgba(255,255,255,0.45) 56%, rgba(225,29,72,0.16) 80%, rgba(255,255,255,0.92) 100%);
+    }
+
+    /* Floating Capsule Navigation (Mobile Bottom Bar + Sliding Active Pill) */
+    .mobile-nav-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding: 5px;
+      border-radius: 9999px;
+      isolation: isolate;
+    }
+    .capsule-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      border-radius: 9999px;
+      background: var(--pill-bg);
+      box-shadow: var(--pill-shadow);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.38s var(--spring), width 0.32s var(--decel);
+    }
+    .mobile-nav-btn {
+      position: relative;
+      z-index: 2;
+      color: var(--text-secondary);
+      transition: color 0.18s ease, transform 0.2s var(--spring);
+      touch-action: manipulation;
+    }
+    .mobile-nav-btn.is-active {
+      color: var(--accent);
+    }
+    .mobile-nav-btn.is-active svg {
+      transform: translateY(-1px) scale(1.06);
+    }
+
+    /* Desktop Sidebar Active Pill */
+    .side-nav-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.18s ease, background-color 0.2s ease, transform 0.18s var(--spring);
+      touch-action: manipulation;
+    }
+    .side-nav-btn:hover { color: var(--text-primary); background-color: rgba(255,255,255,0.05); }
+    html:not(.dark) .side-nav-btn:hover { background-color: rgba(15,23,42,0.05); }
+    .side-nav-btn.is-active {
+      color: var(--accent);
+      background: var(--pill-bg);
+      box-shadow: var(--pill-shadow);
+    }
+
+    /* Tactile button motion */
+    .tactile-btn {
+      transition: transform 0.18s var(--spring), opacity 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+    .tactile-btn:active:not(:disabled) { transform: scale(0.96); }
+    .tactile-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* iOS Liquid Toggle Switch */
+    .ios-switch {
+      position: relative;
+      width: 50px;
+      height: 29px;
+      border-radius: 9999px;
+      background-color: rgba(148, 163, 184, 0.28);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.22s var(--decel);
+      flex-shrink: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ios-switch.is-on {
+      background-color: #10B981;
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .ios-switch.is-danger.is-on {
+      background-color: #E11D48;
+      border-color: rgba(225, 29, 72, 0.55);
+    }
+    .ios-switch.is-warn.is-on {
+      background-color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .ios-switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 23px;
+      height: 23px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 0.28s var(--spring);
+      transform: translate3d(0, 0, 0);
+    }
+    .ios-switch.is-on .ios-switch-knob {
+      transform: translate3d(21px, 0, 0);
+    }
+    .ios-switch:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* View & Modal Spring Animations */
+    .view-enter {
+      animation: viewSpringIn 0.30s var(--decel) both;
+    }
+    @keyframes viewSpringIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.992); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .modal-enter {
+      animation: modalSpringIn 0.32s var(--spring) both;
+    }
+    @keyframes modalSpringIn {
+      from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.95); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .toast-enter {
+      animation: toastPop 0.28s var(--spring) both;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.92); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Loading Skeleton Shimmer */
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      background-color: rgba(148, 163, 184, 0.16);
+      border-radius: 0.75rem;
+    }
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      animation: shimmer 1.35s infinite;
+    }
+    html.perf-mode .skeleton::after { animation: none; }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Respect OS reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Subtle Scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-accent-500 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 w-full max-w-md px-4 pointer-events-none"></div>
+
+  <!-- ==================== SCREEN 1: LOGIN SCREEN (GOOGLE SIGN-IN) ==================== -->
+  <div id="auth-screen" class="app-layer min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md glass-chrome glass-rim rounded-[2rem] p-6 sm:p-8 space-y-6 modal-enter">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="w-16 h-16 rounded-[1.4rem] bg-gradient-to-br from-accent-500 via-rose-600 to-tealx-500 p-[1.5px] shadow-xl shadow-accent-600/20">
+          <div class="w-full h-full rounded-[1.32rem] bg-slate-950/90 flex items-center justify-center text-white">
+            <svg class="w-9 h-9" viewBox="0 0 32 32" fill="none">
+              <path d="M5.5 7.5L13.5 15.5M13.5 7.5L5.5 15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M8 16.5L13.5 22" stroke="#FF375F" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="21.5" cy="18.5" r="5" stroke="#2DD4BF" stroke-width="2.5"/>
+              <circle cx="21.5" cy="18.5" r="1.9" fill="#FF375F"/>
+            </svg>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-num text-[11px] font-bold tracking-[0.18em] text-accent-400 uppercase">XO CONNECT</div>
+          <h1 class="text-2xl font-extrabold tracking-tight">ສູນຄວບຄຸມລະບົບກາງ</h1>
+          <p class="text-xs sm:text-sm opacity-70 leading-relaxed">
+            ເຊື່ອມຕໍ່ໂດຍກົງກັບ Firebase <span class="font-mono font-semibold text-tealx-400">game-xo-laos</span> ເພື່ອບໍລິຫານຈັດການເກມ, ຜູ້ຫຼິ້ນ ແລະ ລາຍງານບັນຫາແບບສົດ
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Indicators -->
+      <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="login-fb-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+          <span id="login-fb-status" class="truncate font-semibold">ກຳລັງເຊື່ອມຕໍ່ Firebase...</span>
+        </div>
+        <span class="font-mono text-[10px] opacity-65 flex-shrink-0" id="login-app-id-label">xo-connect-laos</span>
+      </div>
+
+      <!-- Login Error Banner -->
+      <div id="login-error-box" class="hidden rounded-2xl border border-rose-500/40 bg-rose-500/12 p-3.5 text-xs text-rose-300 space-y-1">
+        <div class="font-bold">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບໄດ້</div>
+        <div id="login-error-text" class="opacity-90 leading-relaxed"></div>
+      </div>
+
+      <!-- Google Sign-in Button -->
+      <button type="button" id="btn-google-login" onclick="handleGoogleSignIn()" class="tactile-btn w-full py-3.5 px-5 rounded-full bg-white text-slate-900 font-bold text-sm shadow-lg flex items-center justify-center gap-3 hover:bg-slate-100">
+        <!-- Google 'G' Brand Icon -->
+        <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span id="btn-google-login-label">ເຂົ້າສູ່ລະບົບດ້ວຍ Google</span>
+      </button>
+
+      <!-- Access Policy Notice -->
+      <div class="rounded-2xl surface-elevated p-3.5 text-[11px] leading-relaxed opacity-75 space-y-1.5">
+        <div class="font-bold opacity-100 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-tealx-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>ນະໂຍບາຍການເຂົ້າເຖິງ ແລະ ການກວດສອບ</span>
+        </div>
+        <p>ທຸກບັນຊີ Google ສາມາດເຂົ້າໃຊ້ສູນຄວບຄຸມໄດ້ທັນທີໂດຍບໍ່ຈຳກັດໂດເມນ ແລະ ບໍ່ຕ້ອງລໍຖ້າອະນຸມັດ. ລະບົບຈະບັນທຶກ <span class="font-mono">UID</span>, ຊື່, ອີເມວ, ເວລາເຂົ້າໃຊ້ ແລະ ທຸກຄຳສັ່ງລົງໃນບັນທຶກກວດສອບ (<span class="font-mono">Audit Log</span>) ເຊິ່ງບໍ່ສາມາດແກ້ໄຂ ຫຼື ລຶບໄດ້ຜ່ານແອັບ.</p>
+      </div>
+
+      <!-- Theme toggle on login screen -->
+      <div class="flex items-center justify-center">
+        <button type="button" onclick="toggleTheme()" class="tactile-btn surface-elevated rounded-full px-4 py-2 text-xs font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="theme-toggle-label">ສະຫຼັບເປັນໂໝດແຈ້ງ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: MAIN ADMIN SHELL ==================== -->
+  <div id="admin-shell" class="hidden app-layer min-h-screen">
+
+    <!-- Desktop Fixed Liquid Glass Sidebar -->
+    <aside class="hidden lg:flex flex-col fixed top-4 left-4 bottom-4 w-64 glass-chrome glass-rim rounded-[2rem] p-4 z-30 justify-between">
+      <div class="space-y-5">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-accent-500 to-tealx-500 p-[1.5px] flex-shrink-0">
+            <div class="w-full h-full rounded-[0.92rem] bg-slate-950/90 flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
+                <path d="M5.5 7.5L13.5 15.5M13.5 7.5L5.5 15.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="21.5" cy="18.5" r="5" stroke="#2DD4BF" stroke-width="2.8"/>
+              </svg>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="font-num font-extrabold text-sm tracking-tight leading-none">XO CONNECT</div>
+            <div class="text-[11px] opacity-60 truncate mt-1">ສູນຄວບຄຸມກາງ</div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="space-y-1" aria-label="ເມນູຫຼັກ">
+          <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="side-nav-btn is-active">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+            <span class="truncate">ໜ້າຫຼັກຄວບຄຸມ</span>
+          </button>
+          <button type="button" data-tab="control" onclick="switchTab('control')" class="side-nav-btn">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="12" r="2" opacity="0"/></svg>
+            <span class="truncate">ຄວບຄຸມລະບົບ</span>
+          </button>
+          <button type="button" data-tab="players" onclick="switchTab('players')" class="side-nav-btn">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="truncate">ຈັດການຜູ້ຫຼິ້ນ</span>
+          </button>
+          <button type="button" data-tab="tickets" onclick="switchTab('tickets')" class="side-nav-btn">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span class="truncate flex-1 text-left">ລາຍງານບັນຫາ</span>
+            <span id="side-open-tickets-badge" class="hidden px-2 py-0.5 rounded-full bg-accent-600 text-white text-[10px] font-num font-bold">0</span>
+          </button>
+          <button type="button" data-tab="admins" onclick="switchTab('admins')" class="side-nav-btn">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            <span class="truncate">ຜູ້ໃຊ້ແອດມິນ</span>
+          </button>
+          <button type="button" data-tab="audit" onclick="switchTab('audit')" class="side-nav-btn">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span class="truncate">ບັນທຶກກວດສອບ</span>
+          </button>
+          <button type="button" data-tab="settings" onclick="switchTab('settings')" class="side-nav-btn">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="truncate">ຕັ້ງຄ່າລະບົບ</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Signed-in Operator Card -->
+      <div class="surface-elevated rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-white/15"></div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebar-user-name" class="text-xs font-bold truncate">--</div>
+            <div id="sidebar-user-email" class="text-[10px] opacity-60 truncate">--</div>
+          </div>
+        </div>
+        <button type="button" onclick="confirmLogout()" class="tactile-btn w-full py-2 px-3 rounded-full bg-rose-500/15 text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-rose-500/25">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>ອອກຈາກລະບົບ</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="lg:pl-[18rem] flex flex-col min-h-screen">
+
+      <!-- Sticky Top Glass Header -->
+      <header class="sticky top-0 z-20 px-3 sm:px-6 pt-3 pb-2">
+        <div class="max-w-6xl mx-auto glass-chrome glass-rim rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="lg:hidden w-8 h-8 rounded-xl bg-gradient-to-br from-accent-500 to-tealx-500 p-[1.5px] flex-shrink-0">
+              <div class="w-full h-full rounded-[0.65rem] bg-slate-950/90 flex items-center justify-center text-white">
+                <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none">
+                  <path d="M5.5 7.5L13.5 15.5M13.5 7.5L5.5 15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="21.5" cy="18.5" r="5" stroke="#2DD4BF" stroke-width="3"/>
+                </svg>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div id="topbar-title" class="text-sm sm:text-base font-extrabold tracking-tight truncate">ໜ້າຫຼັກຄວບຄຸມ</div>
+              <div class="text-[10px] opacity-60 hidden sm:block font-mono truncate">game-xo-laos / <span id="topbar-namespace">xo-connect-laos</span></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            <!-- Firebase live pill -->
+            <div id="header-fb-pill" class="surface-elevated rounded-full px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 text-[11px] font-bold whitespace-nowrap">
+              <span id="header-fb-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="header-fb-text" class="hidden sm:inline">ກຳລັງເຊື່ອມຕໍ່</span>
+              <span id="header-fb-short" class="sm:hidden">ຊິງຄ໌</span>
+            </div>
+
+            <!-- Theme toggle -->
+            <button type="button" onclick="toggleTheme()" aria-label="ສະຫຼັບສີໜ້າຈໍ" class="tactile-btn surface-elevated w-9 h-9 rounded-full flex items-center justify-center">
+              <svg id="header-theme-icon-dark" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg id="header-theme-icon-light" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <!-- Refresh all -->
+            <button type="button" onclick="manualRefreshAll()" aria-label="ໂຫຼດຂໍ້ມູນໃໝ່" class="tactile-btn surface-elevated w-9 h-9 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+
+            <!-- Settings shortcut (mobile/tablet) -->
+            <button type="button" onclick="switchTab('settings')" aria-label="ຕັ້ງຄ່າລະບົບ" class="lg:hidden tactile-btn surface-elevated w-9 h-9 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Error Strip (if any Firestore listener throws permission/network error) -->
+      <div id="global-error-strip" class="hidden px-3 sm:px-6 pb-2">
+        <div class="max-w-6xl mx-auto rounded-2xl border border-rose-500/40 bg-rose-500/12 px-4 py-2.5 flex items-start justify-between gap-3 text-xs text-rose-300">
+          <div class="flex items-start gap-2 min-w-0">
+            <svg class="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div class="min-w-0">
+              <div class="font-bold">ແຈ້ງເຕືອນການເຊື່ອມຕໍ່ຖານຂໍ້ມູນ</div>
+              <div id="global-error-message" class="opacity-90 break-words mt-0.5"></div>
+            </div>
+          </div>
+          <button type="button" onclick="dismissErrorStrip()" class="tactile-btn px-2.5 py-1 rounded-full bg-rose-500/20 text-[10px] font-bold flex-shrink-0">ປິດ</button>
+        </div>
+      </div>
+
+      <!-- Emergency / Maintenance Live Warning Strip -->
+      <div id="live-status-strip" class="hidden px-3 sm:px-6 pb-2">
+        <div id="live-status-strip-inner" class="max-w-6xl mx-auto rounded-2xl border px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-bold">
+          <span id="live-status-strip-text" class="truncate"></span>
+          <button type="button" onclick="switchTab('control')" class="tactile-btn px-3 py-1 rounded-full bg-black/20 text-[11px] flex-shrink-0">ຈັດການ</button>
+        </div>
+      </div>
+
+      <!-- Main Tab Content Container -->
+      <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-2 pb-28 lg:pb-10">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-panel view-enter space-y-5">
+          <!-- 8 Live KPI Metric Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <!-- 1. Total Players -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ຈຳນວນຜູ້ຫຼິ້ນທັງໝົດ</span>
+                <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total-players" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight">--</div>
+              <div id="kpi-total-players-sub" class="text-[10px] opacity-55">ກຳລັງໂຫຼດຂໍ້ມູນ...</div>
+            </div>
+
+            <!-- 2. Online Players -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ຜູ້ຫຼິ້ນອອນລາຍ</span>
+                <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                </span>
+              </div>
+              <div id="kpi-online-players" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-400">--</div>
+              <div class="text-[10px] opacity-55">ເຄື່ອນໄຫວພາຍໃນ 90 ວິນາທີ</div>
+            </div>
+
+            <!-- 3. Suspended / Banned -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ຈຳນວນບັນຊີທີ່ຖືກລະງັບ</span>
+                <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                </span>
+              </div>
+              <div id="kpi-restricted" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight text-rose-400">--</div>
+              <div id="kpi-restricted-sub" class="text-[10px] opacity-55">ລະງັບ ແລະ ແບນລວມກັນ</div>
+            </div>
+
+            <!-- 4. Server Status -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ສະຖານະເຊີບເວີ</span>
+                <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </span>
+              </div>
+              <div id="kpi-server-status" class="text-lg sm:text-xl font-extrabold tracking-tight truncate">--</div>
+              <div id="kpi-server-sub" class="text-[10px] opacity-55 truncate">ຈາກ system_control/config</div>
+            </div>
+
+            <!-- 5. Firebase Status -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ສະຖານະ Firebase</span>
+                <span class="w-8 h-8 rounded-xl bg-tealx-500/15 text-tealx-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+              </div>
+              <div id="kpi-firebase-status" class="text-lg sm:text-xl font-extrabold tracking-tight truncate">--</div>
+              <div id="kpi-firebase-sub" class="text-[10px] opacity-55 font-mono truncate">game-xo-laos</div>
+            </div>
+
+            <!-- 6. Support Reports -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ຈຳນວນລາຍງານບັນຫາ</span>
+                <span class="w-8 h-8 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                </span>
+              </div>
+              <div id="kpi-tickets-total" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight">--</div>
+              <div id="kpi-tickets-sub" class="text-[10px] opacity-55">ເປີດຢູ່: --</div>
+            </div>
+
+            <!-- 7. Game Rooms -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ຈຳນວນຫ້ອງເກມ</span>
+                <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                </span>
+              </div>
+              <div id="kpi-rooms-total" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight">--</div>
+              <div id="kpi-rooms-sub" class="text-[10px] opacity-55">ກຳລັງຫຼິ້ນ: -- • ລໍຖ້າ: --</div>
+            </div>
+
+            <!-- 8. Admin Users -->
+            <div class="surface-card rounded-[1.6rem] p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-semibold opacity-65">ຜູ້ໃຊ້ແອັບແອດມິນ</span>
+                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                </span>
+              </div>
+              <div id="kpi-admins-total" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight">--</div>
+              <div class="text-[10px] opacity-55">ບັນຊີ Google ທີ່ເຄີຍເຂົ້າໃຊ້</div>
+            </div>
+          </div>
+
+          <!-- Service Live Health Strip -->
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm sm:text-base font-extrabold">ສະຖານະບໍລິການເກມແບບສົດ</h2>
+              <button type="button" onclick="switchTab('control')" class="tactile-btn text-xs font-bold text-accent-400">ໄປໜ້າຄວບຄຸມ</button>
+            </div>
+            <div id="dashboard-services-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+          </div>
+
+          <!-- Mid Grid: Active Rooms Monitor + Province Breakdown -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold">ຫ້ອງເກມທີ່ກຳລັງເຄື່ອນໄຫວ</h2>
+                  <p class="text-[11px] opacity-60">ອ່ານຂໍ້ມູນສົດຢ່າງດຽວ ເພື່ອບໍ່ກະທົບການແຂ່ງຂັນ</p>
+                </div>
+                <span id="dash-rooms-live-pill" class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-400 text-[10px] font-bold">0 ຫ້ອງ</span>
+              </div>
+              <div id="dashboard-rooms-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold">ການກະຈາຍຜູ້ຫຼິ້ນຕາມແຂວງ</h2>
+                  <p class="text-[11px] opacity-60">ສະຖິຕິຈາກຂໍ້ມູນຜູ້ຫຼິ້ນຈິງໃນ Firebase</p>
+                </div>
+                <span id="dash-matchmaking-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">ຄິວຈັບຄູ່: 0</span>
+              </div>
+              <div id="dashboard-province-chart" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Open Support Tickets + Latest Audit Feed -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-extrabold">ລາຍງານບັນຫາຫຼ້າສຸດ</h2>
+                <button type="button" onclick="switchTab('tickets')" class="tactile-btn text-xs font-bold text-accent-400">ເບິ່ງທັງໝົດ</button>
+              </div>
+              <div id="dashboard-tickets-list" class="space-y-2"></div>
+            </div>
+
+            <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-extrabold">ຄຳສັ່ງຫຼ້າສຸດໃນບັນທຶກກວດສອບ</h2>
+                <button type="button" onclick="switchTab('audit')" class="tactile-btn text-xs font-bold text-accent-400">ເບິ່ງທັງໝົດ</button>
+              </div>
+              <div id="dashboard-audit-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: CENTRAL SYSTEM CONTROL ==================== -->
+        <section id="tab-control" class="hidden tab-panel space-y-5">
+          <!-- Critical Safety Bar -->
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 border border-rose-500/25 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                  <svg class="w-5 h-5 text-rose-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span>ການຄວບຄຸມຫຼັກ ແລະ ສຸກເສີນ</span>
+                </h2>
+                <p class="text-xs opacity-65 mt-0.5">ຂຽນຄ່າໂດຍກົງໃສ່ <span class="font-mono">system_control/config</span> ພ້ອມກວດສອບຜົນ ແລະ ສຳຮອງຄ່າເດີມທຸກຄັ້ງ</p>
+              </div>
+              <button type="button" onclick="openRollbackModal()" class="tactile-btn surface-elevated rounded-full px-4 py-2 text-xs font-bold flex items-center justify-center gap-2 flex-shrink-0">
+                <svg class="w-4 h-4 text-tealx-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span>ກູ້ຄືນຄ່າກ່ອນໜ້າ</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Master Game Power -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate">ເປີດ/ປິດລະບົບເກມ</div>
+                  <div id="ctrl-desc-system" class="text-[11px] opacity-60 mt-0.5">--</div>
+                </div>
+                <button type="button" id="sw-systemEnabled" onclick="promptControlToggle('systemEnabled')" class="ios-switch" aria-label="ເປີດ/ປິດລະບົບເກມ"><span class="ios-switch-knob"></span></button>
+              </div>
+
+              <!-- Maintenance Mode -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate">ໂໝດປິດປັບປຸງ</div>
+                  <div class="text-[11px] opacity-60 mt-0.5">Maintenance Mode</div>
+                </div>
+                <button type="button" id="sw-maintenance" onclick="promptMaintenanceToggle()" class="ios-switch is-warn" aria-label="ໂໝດປິດປັບປຸງ"><span class="ios-switch-knob"></span></button>
+              </div>
+
+              <!-- Graceful Drain -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate">ລະບາຍຜູ້ຫຼິ້ນນຸ້ມນວນ</div>
+                  <div class="text-[11px] opacity-60 mt-0.5">Graceful Drain</div>
+                </div>
+                <button type="button" id="sw-gracefulDrain" onclick="promptControlToggle('gracefulDrain')" class="ios-switch is-warn" aria-label="Graceful Drain"><span class="ios-switch-knob"></span></button>
+              </div>
+
+              <!-- Read-only Mode -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate">ໂໝດອ່ານຢ່າງດຽວ</div>
+                  <div class="text-[11px] opacity-60 mt-0.5">Read-only Mode</div>
+                </div>
+                <button type="button" id="sw-readOnlyMode" onclick="promptControlToggle('readOnlyMode')" class="ios-switch is-warn" aria-label="Read-only Mode"><span class="ios-switch-knob"></span></button>
+              </div>
+            </div>
+
+            <!-- Emergency Stop Action Bar -->
+            <div class="rounded-2xl bg-rose-500/10 border border-rose-500/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="text-sm font-extrabold text-rose-400">ປຸ່ມຢຸດສຸກເສີນ (Emergency Stop)</div>
+                <p id="emergency-stop-desc" class="text-xs opacity-75">ຈະປິດທຸກບໍລິການອອນໄລນ໌ ແລະ ເປີດໜ້າປິດປັບປຸງທັນທີໃນແອັບເກມທຸກເຄື່ອງ</p>
+              </div>
+              <button type="button" id="btn-emergency-stop" onclick="promptEmergencyStop()" class="tactile-btn rounded-full px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-lg shadow-rose-600/25 flex-shrink-0">
+                ຢຸດລະບົບສຸກເສີນ
+              </button>
+            </div>
+          </div>
+
+          <!-- Individual Service Controls -->
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">ຄວບຄຸມບໍລິການແຍກລາຍການ</h2>
+              <p class="text-xs opacity-65 mt-0.5">ປັບສະຖານະແຕ່ລະບໍລິການທີ່ແອັບເກມກວດສອບແບບສົດ</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="service-switches-grid"></div>
+          </div>
+
+          <!-- Maintenance Details Editor -->
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold">ຂໍ້ຄວາມໜ້າປິດປັບປຸງ (Maintenance Notice)</h2>
+                <p class="text-xs opacity-65">ສະແດງໃນໜ້າປິດກັ້ນຂອງແອັບເກມເມື່ອເປີດ Maintenance Mode</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">ຫົວຂໍ້</label>
+                <input id="maint-title" type="text" maxlength="100" placeholder="ລະບົບກຳລັງປິດປັບປຸງ" class="w-full surface-elevated rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ເຫດຜົນສັ້ນໆ</label>
+                <input id="maint-reason" type="text" maxlength="150" placeholder="ອັບເດດເຊີບເວີ ແລະ ແກ້ໄຂບັນຫາ" class="w-full surface-elevated rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1">ລາຍລະອຽດເພີ່ມເຕີມ</label>
+                <textarea id="maint-details" rows="2" maxlength="500" placeholder="ລາຍລະອຽດສຳລັບຜູ້ຫຼິ້ນ..." class="w-full surface-elevated rounded-2xl p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ຄາດວ່າຈະສຳເລັດ (ເວລາ)</label>
+                <input id="maint-end" type="datetime-local" class="w-full surface-elevated rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ກຳນົດເປີດຄືນ (ເວລາ)</label>
+                <input id="maint-reopen" type="datetime-local" class="w-full surface-elevated rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-end">
+              <button type="button" onclick="saveMaintenanceDetails()" class="tactile-btn rounded-full px-6 py-2.5 bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold shadow-lg shadow-accent-600/20">ບັນທຶກຂໍ້ຄວາມປິດປັບປຸງ</button>
+            </div>
+          </div>
+
+          <!-- Global Announcements CRUD -->
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold">ປະກາດຂໍ້ຄວາມເຖິງຜູ້ຫຼິ້ນ</h2>
+                <p class="text-xs opacity-65">ບັນທຶກໃນ <span class="font-mono">announcements</span> — ສະແດງສົດຢູ່ໜ້າຫຼັກຂອງເກມ</p>
+              </div>
+              <button type="button" onclick="openAnnouncementModal(null)" class="tactile-btn rounded-full px-4 py-2 bg-tealx-600 hover:bg-tealx-500 text-white text-xs font-bold flex items-center gap-1.5 flex-shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>ສ້າງປະກາດໃໝ່</span>
+              </button>
+            </div>
+            <div id="announcements-list" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: PLAYER MANAGEMENT ==================== -->
+        <section id="tab-players" class="hidden tab-panel space-y-4">
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold">ຈັດການຜູ້ຫຼິ້ນທັງໝົດ</h2>
+                <p class="text-xs opacity-65">ຄົ້ນຫາດ້ວຍຊື່, ລະຫັດຜູ້ຫຼິ້ນ, ອີເມວ ຫຼື <span class="font-mono">UID</span> ແລະ ຄວບຄຸມຜ່ານ <span class="font-mono">account_controls/{uid}</span></p>
+              </div>
+              <button type="button" id="btn-fetch-player-emails" onclick="loadAllPlayerEmails()" class="tactile-btn surface-elevated rounded-full px-4 py-2 text-xs font-bold flex-shrink-0">ໂຫຼດອີເມວເພີ່ມເຕີມ</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="player-search-input" type="text" oninput="renderPlayersList()" placeholder="ຄົ້ນຫາຊື່, ອີເມວ, ລະຫັດຜູ້ຫຼິ້ນ ຫຼື UID..." class="w-full surface-elevated rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+              </div>
+              <select id="player-status-filter" onchange="renderPlayersList()" class="surface-elevated rounded-full px-4 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-accent-500">
+                <option value="all">ທຸກສະຖານະ</option>
+                <option value="online">ອອນລາຍເທົ່ານັ້ນ</option>
+                <option value="active">ປົກກະຕິ</option>
+                <option value="suspended">ຖືກລະງັບ</option>
+                <option value="banned">ຖືກແບນ</option>
+              </select>
+            </div>
+            <div id="players-count-summary" class="text-[11px] opacity-60"></div>
+          </div>
+
+          <div id="players-list-container" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 4: SUPPORT TICKETS ==================== -->
+        <section id="tab-tickets" class="hidden tab-panel space-y-4">
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">ລາຍງານບັນຫາ ແລະ ການຊ່ວຍເຫຼືອ</h2>
+              <p class="text-xs opacity-65">ເຊື່ອມຕໍ່ສົດກັບ <span class="font-mono">support_tickets</span> — ກວດສອບ <span class="font-mono">Diagnostics</span> ແລະ <span class="font-mono">Error Logs</span> ຈິງ</p>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" data-tf="all" onclick="setTicketFilter('all')" class="tf-btn tactile-btn px-3.5 py-2 rounded-full text-xs font-bold bg-accent-600 text-white whitespace-nowrap">ທັງໝົດ</button>
+              <button type="button" data-tf="open" onclick="setTicketFilter('open')" class="tf-btn tactile-btn px-3.5 py-2 rounded-full text-xs font-bold surface-elevated whitespace-nowrap">ເປີດຢູ່</button>
+              <button type="button" data-tf="in_progress" onclick="setTicketFilter('in_progress')" class="tf-btn tactile-btn px-3.5 py-2 rounded-full text-xs font-bold surface-elevated whitespace-nowrap">ກຳລັງດຳເນີນການ</button>
+              <button type="button" data-tf="resolved" onclick="setTicketFilter('resolved')" class="tf-btn tactile-btn px-3.5 py-2 rounded-full text-xs font-bold surface-elevated whitespace-nowrap">ແກ້ໄຂແລ້ວ</button>
+              <button type="button" data-tf="closed" onclick="setTicketFilter('closed')" class="tf-btn tactile-btn px-3.5 py-2 rounded-full text-xs font-bold surface-elevated whitespace-nowrap">ປິດແລ້ວ</button>
+            </div>
+
+            <div class="relative">
+              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="ticket-search-input" type="text" oninput="renderTicketsList()" placeholder="ຄົ້ນຫາລະຫັດລາຍງານ, ຫົວຂໍ້, ຊື່, UID ຫຼື Device ID..." class="w-full surface-elevated rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+            </div>
+          </div>
+
+          <div id="tickets-list-container" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 5: ADMIN USERS DIRECTORY ==================== -->
+        <section id="tab-admins" class="hidden tab-panel space-y-4">
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">ລາຍຊື່ຜູ້ເຄີຍເຂົ້າໃຊ້ແອັບແອດມິນ</h2>
+              <p class="text-xs opacity-65">ຈົດຈຳ ແລະ ປ້ອງກັນຂໍ້ມູນຊ້ຳດ້ວຍ <span class="font-mono">UID</span> ໃນ <span class="font-mono">admin_users/{uid}</span></p>
+            </div>
+            <div class="relative">
+              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="admin-search-input" type="text" oninput="renderAdminsList()" placeholder="ຄົ້ນຫາຊື່ບັນຊີ, ອີເມວ ຫຼື UID..." class="w-full surface-elevated rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+            </div>
+          </div>
+
+          <div id="admins-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- ==================== TAB 6: AUDIT LOG (IMMUTABLE) ==================== -->
+        <section id="tab-audit" class="hidden tab-panel space-y-4">
+          <div class="surface-card rounded-[1.8rem] p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold">ບັນທຶກການກວດສອບລະບົບ (Audit Log)</h2>
+                <p class="text-xs opacity-65">ບັນທຶກທຸກຄຳສັ່ງແບບຖາວອນ — ບໍ່ສາມາດແກ້ໄຂ ຫຼື ລຶບໄດ້ຜ່ານໜ້າແອດມິນ</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-tealx-500/15 text-tealx-400 text-[11px] font-bold flex items-center gap-1.5 self-start sm:self-auto flex-shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>ແກ້ໄຂ/ລຶບບໍ່ໄດ້</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="audit-search-input" type="text" oninput="renderAuditList()" placeholder="ຄົ້ນຫາຜູ້ດຳເນີນການ, UID, ອີເມວ, ຄຳສັ່ງ ຫຼື ເຫດຜົນ..." class="w-full surface-elevated rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+              </div>
+              <select id="audit-result-filter" onchange="renderAuditList()" class="surface-elevated rounded-full px-4 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-accent-500">
+                <option value="all">ທຸກຜົນລັບ</option>
+                <option value="success">ສຳເລັດ</option>
+                <option value="failed">ລົ້ມເຫຼວ</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="audit-list-container" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 7: SETTINGS & SECURITY ==================== -->
+        <section id="tab-settings" class="hidden tab-panel space-y-4">
+          <!-- Display & Performance -->
+          <div class="surface-card rounded-[1.8rem] p-5 space-y-4">
+            <h2 class="text-base font-extrabold">ການສະແດງຜົນ ແລະ ປະສິດທິພາບ</h2>
+            <div class="flex items-center justify-between gap-3 surface-elevated rounded-2xl p-3.5">
+              <div>
+                <div class="text-sm font-bold">ຮູບແບບສີໜ້າຈໍ</div>
+                <div class="text-xs opacity-60">ສະຫຼັບລະຫວ່າງໂໝດມືດ ແລະ ໂໝດແຈ້ງ</div>
+              </div>
+              <button type="button" onclick="toggleTheme()" class="tactile-btn rounded-full px-4 py-2 bg-accent-600 text-white text-xs font-bold theme-toggle-label">ສະຫຼັບເປັນໂໝດແຈ້ງ</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 surface-elevated rounded-2xl p-3.5">
+              <div>
+                <div class="text-sm font-bold">ໂໝດເພີ່ມຄວາມລື່ນໄຫຼ (ຫຼຸດ Blur)</div>
+                <div class="text-xs opacity-60">ເໝາະສຳລັບອຸປະກອນລະດັບກາງ ແລະ ການປະຢັດແບັດເຕີຣີ</div>
+              </div>
+              <button type="button" id="sw-perfMode" onclick="togglePerfMode()" class="ios-switch" aria-label="ໂໝດປະຢັດແບັດ"><span class="ios-switch-knob"></span></button>
+            </div>
+          </div>
+
+          <!-- Firebase Connection Info -->
+          <div class="surface-card rounded-[1.8rem] p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold">ການເຊື່ອມຕໍ່ Firebase</h2>
+              <button type="button" onclick="runConnectionDiagnostic()" class="tactile-btn rounded-full px-4 py-2 bg-tealx-600 text-white text-xs font-bold">ທົດສອບການເຊື່ອມຕໍ່</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="surface-elevated rounded-2xl p-3.5 space-y-1">
+                <div class="opacity-60">ໂປຣເຈັກ Firebase</div>
+                <div class="font-mono font-bold text-tealx-400">game-xo-laos</div>
+              </div>
+              <div class="surface-elevated rounded-2xl p-3.5 space-y-1">
+                <div class="opacity-60">Auth Domain</div>
+                <div class="font-mono font-bold truncate">game-xo-laos.firebaseapp.com</div>
+              </div>
+              <div class="surface-elevated rounded-2xl p-3.5 space-y-1">
+                <div class="opacity-60">Namespace (appId)</div>
+                <div id="settings-appid-val" class="font-mono font-bold text-accent-400">xo-connect-laos</div>
+              </div>
+              <div class="surface-elevated rounded-2xl p-3.5 space-y-1">
+                <div class="opacity-60">ຜົນການທົດສອບຫຼ້າສຸດ</div>
+                <div id="settings-diag-result" class="font-bold">ຍັງບໍ່ໄດ້ທົດສອບ</div>
+              </div>
+            </div>
+            <div class="surface-elevated rounded-2xl p-3.5 text-xs space-y-2">
+              <div class="font-bold">ເສັ້ນທາງຖານຂໍ້ມູນທີ່ເຊື່ອມຕໍ່</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-[11px] opacity-80">
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/system_control/config</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/announcements</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/account_controls</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/support_tickets</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/players</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/rooms</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/admin_users</div>
+                <div>• artifacts/<span class="ns-inline">xo-connect-laos</span>/public/data/audit_logs</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operator Info & Sign Out -->
+          <div class="surface-card rounded-[1.8rem] p-5 space-y-3">
+            <h2 class="text-base font-extrabold">ຂໍ້ມູນຜູ້ດຳເນີນການປັດຈຸບັນ</h2>
+            <div class="surface-elevated rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="settings-avatar" class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0"></div>
+                <div class="min-w-0 space-y-0.5">
+                  <div id="settings-user-name" class="text-sm font-bold truncate">--</div>
+                  <div id="settings-user-email" class="text-xs opacity-65 truncate">--</div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="settings-user-uid" class="font-mono text-[10px] opacity-60 break-all">--</span>
+                    <button type="button" onclick="copyText(state.currentUser?.uid || '', 'UID')" class="tactile-btn text-[10px] text-accent-400 font-bold flex-shrink-0">ຄັດລອກ</button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" onclick="confirmLogout()" class="tactile-btn rounded-full px-5 py-2.5 bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold flex-shrink-0">ອອກຈາກລະບົບ</button>
+            </div>
+          </div>
+
+          <!-- Security Reminder -->
+          <div class="surface-card rounded-[1.8rem] p-5 space-y-2 border border-amber-500/30">
+            <div class="text-sm font-extrabold text-amber-400 flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>ຂໍ້ແນະນຳຄວາມປອດໄພ</span>
+            </div>
+            <p class="text-xs opacity-75 leading-relaxed">ແອັບນີ້ບໍ່ໄດ້ຝັງ Firebase Admin SDK ຫຼື Service Account Key ໄວ້ໃນຝັ່ງ Client. ກະລຸນາຕິດຕັ້ງກົດ <span class="font-mono">firestore.rules</span> ທີ່ໃຫ້ມາ ເພື່ອບັງຄັບໃຊ້ການກວດສອບຜູ້ໃຊ້ Google ແລະ ປ້ອງກັນການແກ້ໄຂ ຫຼື ລຶບ <span class="font-mono">audit_logs</span>.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile / Tablet Floating Liquid Glass Capsule Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed left-0 right-0 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] z-30 px-2.5 pointer-events-none" aria-label="ເມນູລຸ່ມ">
+      <div class="max-w-lg mx-auto glass-chrome glass-rim rounded-full pointer-events-auto">
+        <div id="mobile-nav-track" class="mobile-nav-track">
+          <div id="mobile-capsule-pill" class="capsule-pill" aria-hidden="true"></div>
+
+          <button type="button" data-mtab="dashboard" onclick="switchTab('dashboard')" class="mobile-nav-btn is-active py-2 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-bold">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+            <span class="truncate max-w-full">ໜ້າຫຼັກ</span>
+          </button>
+
+          <button type="button" data-mtab="control" onclick="switchTab('control')" class="mobile-nav-btn py-2 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-bold">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <span class="truncate max-w-full">ຄວບຄຸມ</span>
+          </button>
+
+          <button type="button" data-mtab="players" onclick="switchTab('players')" class="mobile-nav-btn py-2 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-bold">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span class="truncate max-w-full">ຜູ້ຫຼິ້ນ</span>
+          </button>
+
+          <button type="button" data-mtab="tickets" onclick="switchTab('tickets')" class="mobile-nav-btn py-2 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-bold relative">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span class="truncate max-w-full">ລາຍງານ</span>
+            <span id="mob-open-tickets-dot" class="hidden absolute top-1.5 right-3 w-2 h-2 rounded-full bg-accent-500"></span>
+          </button>
+
+          <button type="button" data-mtab="admins" onclick="switchTab('admins')" class="mobile-nav-btn py-2 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-bold">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            <span class="truncate max-w-full">ແອດມິນ</span>
+          </button>
+
+          <button type="button" data-mtab="audit" onclick="switchTab('audit')" class="mobile-nav-btn py-2 px-0.5 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-bold">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span class="truncate max-w-full">ບັນທຶກ</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL BACKDROP & DIALOGS ==================== -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+
+    <!-- 1. Confirm Action with Required Reason Modal -->
+    <div id="modal-action-confirm" class="hidden modal-card modal-enter glass-chrome glass-rim w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="act-modal-title" class="text-lg font-extrabold">ຢືນຢັນຄຳສັ່ງ</h3>
+          <p id="act-modal-desc" class="text-xs opacity-70 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="act-modal-preview" class="hidden surface-elevated rounded-2xl p-3 text-xs space-y-1"></div>
+
+      <div id="act-modal-extra-wrap" class="hidden space-y-2"></div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1.5">ເຫດຜົນໃນການດຳເນີນການ <span class="text-rose-400">*</span></label>
+        <textarea id="act-modal-reason" rows="2" maxlength="300" placeholder="ລະບຸເຫດຜົນເພື່ອບັນທຶກໃນ Audit Log..." class="w-full surface-elevated rounded-2xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"></textarea>
+      </div>
+
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated flex-1 py-3 rounded-full text-xs font-bold">ຍົກເລີກ</button>
+        <button type="button" id="act-modal-submit" class="tactile-btn flex-1 py-3 rounded-full bg-accent-600 text-white text-xs font-extrabold">ຢືນຢັນຄຳສັ່ງ</button>
+      </div>
+    </div>
+
+    <!-- 2. Rollback History Modal -->
+    <div id="modal-rollback" class="hidden modal-card modal-enter glass-chrome glass-rim w-full sm:max-w-xl rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold">ກູ້ຄືນຄ່າກ່ອນໜ້າ (Rollback)</h3>
+          <p class="text-xs opacity-65">ເລືອກສຳເນົາຄ່າ <span class="font-mono">system_control/config</span> ທີ່ລະບົບສຳຮອງໄວ້</p>
+        </div>
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated w-8 h-8 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="rollback-list" class="space-y-2.5 overflow-y-auto flex-1 pr-1"></div>
+    </div>
+
+    <!-- 3. Announcement Create / Edit Modal -->
+    <div id="modal-announcement" class="hidden modal-card modal-enter glass-chrome glass-rim w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="ann-modal-title" class="text-lg font-extrabold">ສ້າງປະກາດໃໝ່</h3>
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated w-8 h-8 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">ຫົວຂໍ້ປະກາດ</label>
+          <input id="ann-input-title" type="text" maxlength="100" placeholder="ຕົວຢ່າງ: ແຈ້ງການອັບເດດເຊີບເວີ" class="w-full surface-elevated rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">ຂໍ້ຄວາມເຖິງຜູ້ຫຼິ້ນ</label>
+          <textarea id="ann-input-message" rows="3" maxlength="500" placeholder="ປ້ອນເນື້ອໃນປະກາດ..." class="w-full surface-elevated rounded-2xl p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">ລະດັບຄວາມສຳຄັນ</label>
+            <select id="ann-input-severity" class="w-full surface-elevated rounded-full px-4 py-2.5 text-xs font-bold focus:outline-none">
+              <option value="info">ຂໍ້ມູນທົ່ວໄປ</option>
+              <option value="warning">ແຈ້ງເຕືອນ</option>
+              <option value="urgent">ດ່ວນທີ່ສຸດ</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+              <input id="ann-input-active" type="checkbox" checked class="w-4 h-4 accent-tealx-500" />
+              <span>ສະແດງທັນທີໃນເກມ</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated flex-1 py-3 rounded-full text-xs font-bold">ຍົກເລີກ</button>
+        <button type="button" id="ann-save-btn" onclick="saveAnnouncement()" class="tactile-btn flex-1 py-3 rounded-full bg-tealx-600 text-white text-xs font-extrabold">ບັນທຶກປະກາດ</button>
+      </div>
+    </div>
+
+    <!-- 4. Player Detail & Moderation Modal -->
+    <div id="modal-player-detail" class="hidden modal-card modal-enter glass-chrome glass-rim w-full sm:max-w-2xl rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="text-lg font-extrabold">ຂໍ້ມູນບັນຊີຜູ້ຫຼິ້ນ</h3>
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="player-detail-body" class="space-y-4"></div>
+    </div>
+
+    <!-- 5. Support Ticket Detail Modal -->
+    <div id="modal-ticket-detail" class="hidden modal-card modal-enter glass-chrome glass-rim w-full sm:max-w-2xl rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="text-lg font-extrabold">ລາຍລະອຽດລາຍງານບັນຫາ</h3>
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="ticket-detail-body" class="space-y-4"></div>
+    </div>
+
+    <!-- 6. Admin User Detail Modal -->
+    <div id="modal-admin-detail" class="hidden modal-card modal-enter glass-chrome glass-rim w-full sm:max-w-2xl rounded-t-[2rem] sm:rounded-[2rem] p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="text-lg font-extrabold">ລາຍລະອຽດຜູ້ໃຊ້ແອັບແອດມິນ</h3>
+        <button type="button" onclick="closeModal()" class="tactile-btn surface-elevated w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="admin-detail-body" class="space-y-4"></div>
+    </div>
+
+  </div>
+
+  <!-- ==================== FIREBASE & ADMIN APPLICATION ENGINE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      getDocs,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ==========================================================================
+       1. EXISTING FIREBASE PROJECT CONFIG (game-xo-laos) — UNCHANGED
+       ========================================================================== */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCEGy4SbGPrxZkT50Ikl7Foo_K5UU-JYeg",
+      authDomain: "game-xo-laos.firebaseapp.com",
+      projectId: "game-xo-laos",
+      storageBucket: "game-xo-laos.firebasestorage.app",
+      messagingSenderId: "1008531172825",
+      appId: "1:1008531172825:web:b6d5f932a69207db1f7dc8",
+      measurementId: "G-33L7ET1KGX"
+    };
+
+    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'xo-connect-laos';
+    const ADMIN_APP_VERSION = "1.0.0";
+
+    const DEFAULT_CONTROL_CONFIG = {
+      schemaVersion: 1,
+      systemEnabled: true,
+      emergencyStop: false,
+      readOnlyMode: false,
+      gracefulDrain: false,
+      registrationOpen: true,
+      globalMaintenance: {
+        active: false,
+        title: "ລະບົບກຳລັງປິດປັບປຸງ",
+        reason: "",
+        details: "",
+        startedAt: null,
+        estimatedEnd: null,
+        reopenAt: null
+      },
+      services: {
+        online: { status: "open", reason: "", reopenAt: null },
+        quick_match: { status: "open", reason: "", reopenAt: null },
+        create_room: { status: "open", reason: "", reopenAt: null },
+        join_room: { status: "open", reason: "", reopenAt: null },
+        friends: { status: "open", reason: "", reopenAt: null },
+        invite: { status: "open", reason: "", reopenAt: null },
+        auth: { status: "open", reason: "", reopenAt: null },
+        registration: { status: "open", reason: "", reopenAt: null }
+      }
+    };
+
+    const SERVICE_META = [
+      { key: "online", label: "ໂໝດອອນໄລນ໌", desc: "Online Mode" },
+      { key: "quick_match", label: "ຈັບຄູ່ດ່ວນ", desc: "Matchmaking" },
+      { key: "create_room", label: "ສ້າງຫ້ອງໃໝ່", desc: "Create Room" },
+      { key: "join_room", label: "ເຂົ້າຮ່ວມຫ້ອງ", desc: "Join Room" },
+      { key: "friends", label: "ລະບົບໝູ່ເພື່ອນ", desc: "Friends System" },
+      { key: "invite", label: "ຊວນຫຼິ້ນເກມ", desc: "Game Invites" },
+      { key: "auth", label: "ການເຂົ້າສູ່ລະບົບ", desc: "Login / Auth" },
+      { key: "registration", label: "ການສະໝັກສະມາຊິກ", desc: "Sign Up" }
+    ];
+
+    const TAB_TITLES = {
+      dashboard: "ໜ້າຫຼັກຄວບຄຸມ",
+      control: "ຄວບຄຸມລະບົບ",
+      players: "ຈັດການຜູ້ຫຼິ້ນ",
+      tickets: "ລາຍງານບັນຫາ",
+      admins: "ຜູ້ໃຊ້ແອັບແອດມິນ",
+      audit: "ບັນທຶກການກວດສອບ",
+      settings: "ຕັ້ງຄ່າລະບົບ"
+    };
+
+    const MOBILE_TAB_ORDER = ["dashboard", "control", "players", "tickets", "admins", "audit"];
+
+    const TICKET_STATUS_META = {
+      open: { label: "ເປີດຢູ່", cls: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
+      in_progress: { label: "ກຳລັງດຳເນີນການ", cls: "bg-sky-500/15 text-sky-400 border-sky-500/30" },
+      resolved: { label: "ແກ້ໄຂແລ້ວ", cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
+      closed: { label: "ປິດແລ້ວ", cls: "bg-slate-500/15 text-slate-400 border-slate-500/30" }
+    };
+
+    const TICKET_CATEGORY_LABELS = {
+      matchmaking: "ຈັບຄູ່ / ຫ້ອງອອນໄລນ໌",
+      connection: "ການເຊື່ອມຕໍ່ / ອິນເຕີເນັດ",
+      account: "ບັນຊີ / ຄະແນນ / ອັນດັບ",
+      ui_bug: "ໜ້າຈໍ / ແອັບຄ້າງ",
+      diagnostics: "ຂໍ້ມູນກວດສອບອຸປະກອນ",
+      other: "ອື່ນໆ"
+    };
+
+    const ACTION_LABELS = {
+      "system_control.toggle": "ປ່ຽນຄ່າຄວບຄຸມລະບົບ",
+      "system_control.service": "ເປີດ/ປິດບໍລິການ",
+      "system_control.maintenance": "ປ່ຽນສະຖານະປິດປັບປຸງ",
+      "system_control.maintenance_notice": "ແກ້ໄຂຂໍ້ຄວາມປິດປັບປຸງ",
+      "system_control.emergency_stop": "ຢຸດລະບົບສຸກເສີນ",
+      "system_control.rollback": "ກູ້ຄືນຄ່າກ່ອນໜ້າ",
+      "announcement.create": "ສ້າງປະກາດໃໝ່",
+      "announcement.update": "ແກ້ໄຂປະກາດ",
+      "announcement.toggle": "ເປີດ/ປິດປະກາດ",
+      "announcement.delete": "ລຶບປະກາດ",
+      "account.suspend": "ລະງັບບັນຊີຜູ້ຫຼິ້ນ",
+      "account.unsuspend": "ຍົກເລີກການລະງັບ",
+      "account.ban": "ແບນບັນຊີຜູ້ຫຼິ້ນ",
+      "account.unban": "ປົດແບນບັນຊີ",
+      "account.restore": "ກູ້ຄືນສະຖານະບັນຊີ",
+      "ticket.status": "ປ່ຽນສະຖານະລາຍງານ",
+      "ticket.reply": "ຕອບກັບລາຍງານບັນຫາ",
+      "admin.login": "ເຂົ້າສູ່ລະບົບແອດມິນ"
+    };
+
+    /* ==========================================================================
+       2. APPLICATION STATE (STRICTLY IN-MEMORY + FIRESTORE — NO localStorage)
+       ========================================================================== */
+    const state = {
+      fbApp: null,
+      auth: null,
+      db: null,
+      firebaseReady: false,
+      connectionStatus: "connecting", // connecting | live | error
+      currentUser: null,
+      sessionRegisteredUid: null,
+
+      // UI state
+      activeTab: "dashboard",
+      theme: "dark",
+      perfMode: false,
+      ticketFilter: "all",
+      editingAnnouncementId: null,
+      activePlayerUid: null,
+      activeTicketId: null,
+
+      // Loading flags (distinguish loading vs empty!)
+      loaded: {
+        config: false,
+        players: false,
+        controls: false,
+        rooms: false,
+        matchmaking: false,
+        tickets: false,
+        announcements: false,
+        admins: false,
+        audit: false
+      },
+
+      // Real-time Firestore datasets
+      config: JSON.parse(JSON.stringify(DEFAULT_CONTROL_CONFIG)),
+      players: [],
+      playerEmails: {}, // uid -> email (fetched on demand or batch button)
+      accountControls: {}, // uid -> control doc
+      rooms: [],
+      matchmaking: [],
+      tickets: [],
+      announcements: [],
+      adminUsers: [],
+      auditLogs: [],
+      configBackups: [],
+
+      // Active listener unsubscribe handles
+      unsubs: [],
+      sessionDevice: null,
+      errorBannerMessages: []
+    };
+
+    /* ==========================================================================
+       3. FIRESTORE PATH HELPERS (100% COMPATIBLE WITH EXISTING XO CONNECT)
+       ========================================================================== */
+    const pData = (...segments) => ['artifacts', APP_ID, 'public', 'data', ...segments];
+    const refConfig = () => doc(state.db, ...pData('system_control', 'config'));
+    const colBackups = () => collection(state.db, ...pData('system_control_backups'));
+    const colAnnouncements = () => collection(state.db, ...pData('announcements'));
+    const refAnnouncement = (id) => doc(state.db, ...pData('announcements', id));
+    const colPlayers = () => collection(state.db, ...pData('players'));
+    const refPrivateProfile = (uid) => doc(state.db, 'artifacts', APP_ID, 'users', uid, 'private', 'profile');
+    const colAccountControls = () => collection(state.db, ...pData('account_controls'));
+    const refAccountControl = (uid) => doc(state.db, ...pData('account_controls', uid));
+    const colRooms = () => collection(state.db, ...pData('rooms'));
+    const colMatchmaking = () => collection(state.db, ...pData('matchmaking'));
+    const colTickets = () => collection(state.db, ...pData('support_tickets'));
+    const refTicket = (id) => doc(state.db, ...pData('support_tickets', id));
+    const colAdminUsers = () => collection(state.db, ...pData('admin_users'));
+    const refAdminUser = (uid) => doc(state.db, ...pData('admin_users', uid));
+    const colAuditLogs = () => collection(state.db, ...pData('audit_logs'));
+
+    /* ==========================================================================
+       4. UTILITIES (ESCAPING, AVATARS, COPY, TOAST, TIME, DEVICE INFO)
+       ========================================================================== */
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return 'ບໍ່ມີຂໍ້ມູນ';
+      const n = Number(ts);
+      const d = Number.isFinite(n) && n > 0 ? new Date(n) : new Date(ts);
+      if (Number.isNaN(d.getTime())) return 'ບໍ່ມີຂໍ້ມູນ';
+      const pad = x => String(x).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatDateTimeLocalInput(ts) {
+      if (!ts) return '';
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = x => String(x).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function parseDateTimeLocalInput(val) {
+      if (!val) return null;
+      const ms = new Date(val).getTime();
+      return Number.isNaN(ms) ? null : ms;
+    }
+
+    function getAvatarGradient(name) {
+      const p = [
+        ['#FF375F', '#FF758F'], ['#0EA5E9', '#38BDF8'], ['#10B981', '#34D399'],
+        ['#6366F1', '#818CF8'], ['#F59E0B', '#FBBF24'], ['#EC4899', '#F472B6']
+      ];
+      let h = 0;
+      const s = String(name || 'XO');
+      for (let i = 0; i < s.length; i++) h = s.charCodeAt(i) + ((h << 5) - h);
+      return p[Math.abs(h) % p.length];
+    }
+
+    function renderAvatar(name, photoURL = '', textClass = 'text-xs') {
+      const initials = String(name || 'XO').trim().slice(0, 2).toUpperCase();
+      if (photoURL && /^https?:\/\//i.test(photoURL)) {
+        return `<img src="${escapeHtml(photoURL)}" alt="${escapeHtml(name)}" class="w-full h-full object-cover" loading="lazy" onerror="this.remove();" />`;
+      }
+      const [c1, c2] = getAvatarGradient(name);
+      return `<div class="w-full h-full flex items-center justify-center font-num font-extrabold text-white ${textClass}" style="background:linear-gradient(135deg,${c1},${c2})">${escapeHtml(initials)}</div>`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const root = document.getElementById('toast-root');
+      if (!root) return;
+      const cls = type === 'success'
+        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+        : type === 'error'
+          ? 'border-rose-500/50 bg-rose-500/20 text-rose-200'
+          : type === 'warning'
+            ? 'border-amber-500/45 bg-amber-500/15 text-amber-200'
+            : 'border-white/20 text-white';
+      const lightCls = !document.documentElement.classList.contains('dark')
+        ? (type === 'success' ? '!text-emerald-800 !bg-emerald-50' : type === 'error' ? '!text-rose-800 !bg-rose-50' : type === 'warning' ? '!text-amber-800 !bg-amber-50' : '!text-slate-900 !bg-white')
+        : '';
+      const el = document.createElement('div');
+      el.className = `toast-enter glass-chrome ${cls} ${lightCls} rounded-full px-4 py-2.5 text-xs font-bold shadow-xl pointer-events-auto text-center max-w-sm break-words`;
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(0, 8px, 0) scale(0.95)';
+        setTimeout(() => el.remove(), 240);
+      }, 3300);
+    }
+
+    /* Reliable iframe-safe clipboard copy using document.execCommand('copy') */
+    function copyText(text, label = '') {
+      if (!text) return;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = String(text);
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) showToast(`ຄັດລອກ${label ? ' ' + label : ''} ແລ້ວ`, 'success');
+        else showToast(`ຄັດລອກບໍ່ສຳເລັດ: ${text}`, 'warning');
+      } catch {
+        showToast(`ຄັດລອກບໍ່ສຳເລັດ: ${text}`, 'warning');
+      }
+    }
+
+    function detectDeviceSummary() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isWindows = /Windows/i.test(ua);
+      const isMac = /Macintosh/i.test(ua);
+      let os = isAndroid ? 'Android' : isIOS ? 'iOS' : isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux/ອື່ນໆ';
+      const androidVer = ua.match(/Android\s([\d.]+)/i);
+      if (androidVer) os = `Android ${androidVer[1]}`;
+      let model = 'ອຸປະກອນທົ່ວໄປ';
+      if (/SM-A556/i.test(ua)) model = 'Samsung Galaxy A55';
+      else if (/SM-([A-Z0-9]+)/i.test(ua)) model = `Samsung ${ua.match(/SM-([A-Z0-9]+)/i)[0]}`;
+      else if (/iPhone/i.test(ua)) model = 'Apple iPhone';
+      else if (/iPad/i.test(ua)) model = 'Apple iPad';
+      else if (/Pixel\s[\w\s]+/i.test(ua)) model = ua.match(/Pixel\s[\w]+/i)[0];
+      else if (isWindows || isMac) model = 'ຄອມພິວເຕີຕັ້ງໂຕະ / ໂນດບຸກ';
+
+      let browser = 'ເບຣາວເຊີ';
+      if (/Edg\//i.test(ua)) browser = 'Edge';
+      else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+      else if (/Safari\//i.test(ua) && !/Chrome/i.test(ua)) browser = 'Safari';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+
+      return {
+        model,
+        os,
+        browser,
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+        dpr: Number((window.devicePixelRatio || 1).toFixed(2)),
+        cores: navigator.hardwareConcurrency || 0,
+        memoryGB: navigator.deviceMemory || 0,
+        seenAt: Date.now()
+      };
+    }
+
+    function isPlayerOnline(p) {
+      if (!p) return false;
+      const last = Number(p.lastSeen || 0);
+      return Boolean(p.online) && (Date.now() - last < 90000);
+    }
+
+    function formatFirebaseError(err) {
+      const code = err?.code || '';
+      if (code === 'permission-denied') return 'ບໍ່ມີສິດເຂົ້າເຖິງຂໍ້ມູນ (permission-denied) — ກະລຸນາກວດສອບ Firestore Security Rules';
+      if (code === 'auth/unauthorized-domain') return 'ໂດເມນນີ້ຍັງບໍ່ໄດ້ຮັບອະນຸຍາດໃນ Firebase Authentication (Authorized Domains)';
+      if (code === 'auth/popup-blocked') return 'ໜ້າຕ່າງເຂົ້າສູ່ລະບົບຖືກບລັອກ ກະລຸນາອະນຸຍາດ Popup ແລ້ວລອງໃໝ່';
+      if (code === 'auth/popup-closed-by-user') return 'ທ່ານໄດ້ປິດໜ້າຕ່າງເຂົ້າສູ່ລະບົບກ່ອນສຳເລັດ';
+      if (code === 'auth/network-request-failed') return 'ການເຊື່ອມຕໍ່ອິນເຕີເນັດຂັດຂ້ອງ';
+      if (code === 'unavailable') return 'ບໍລິການ Firebase ບໍ່ພ້ອມໃຊ້ງານຊົ່ວຄາວ';
+      return err?.message ? `${err.message}${code ? ` (${code})` : ''}` : 'ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ສາເຫດ';
+    }
+
+    function reportGlobalError(contextLabel, err) {
+      const msg = `${contextLabel}: ${formatFirebaseError(err)}`;
+      console.error(msg, err);
+      if (!state.errorBannerMessages.includes(msg)) {
+        state.errorBannerMessages.unshift(msg);
+        if (state.errorBannerMessages.length > 4) state.errorBannerMessages.length = 4;
+      }
+      const strip = document.getElementById('global-error-strip');
+      const txt = document.getElementById('global-error-message');
+      if (strip && txt) {
+        txt.textContent = state.errorBannerMessages[0];
+        strip.classList.remove('hidden');
+      }
+    }
+
+    function dismissErrorStrip() {
+      state.errorBannerMessages = [];
+      document.getElementById('global-error-strip')?.classList.add('hidden');
+    }
+
+    function safeJson(val) {
+      try {
+        if (val === undefined) return 'null';
+        return JSON.stringify(val);
+      } catch {
+        return String(val);
+      }
+    }
+
+    function mergeControlConfig(raw) {
+      const src = raw || {};
+      const mergedServices = {};
+      SERVICE_META.forEach(s => {
+        mergedServices[s.key] = {
+          ...DEFAULT_CONTROL_CONFIG.services[s.key],
+          ...(src.services?.[s.key] || {})
+        };
+      });
+      return {
+        ...DEFAULT_CONTROL_CONFIG,
+        ...src,
+        globalMaintenance: {
+          ...DEFAULT_CONTROL_CONFIG.globalMaintenance,
+          ...(src.globalMaintenance || {})
+        },
+        services: mergedServices
+      };
+    }
+
+    function loadingSkeletonRows(count = 3) {
+      return Array.from({ length: count }).map(() =>
+        `<div class="surface-elevated rounded-2xl p-4 space-y-2"><div class="skeleton h-3.5 w-1/3"></div><div class="skeleton h-3 w-2/3"></div></div>`
+      ).join('');
+    }
+
+    function emptyStateHtml(title, subtitle = '') {
+      return `
+        <div class="surface-elevated rounded-2xl p-8 text-center space-y-1.5">
+          <div class="w-10 h-10 mx-auto rounded-2xl bg-slate-500/15 flex items-center justify-center opacity-70">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/></svg>
+          </div>
+          <div class="text-sm font-bold opacity-85">${escapeHtml(title)}</div>
+          ${subtitle ? `<div class="text-xs opacity-60">${escapeHtml(subtitle)}</div>` : ''}
+        </div>`;
+    }
+
+    /* ==========================================================================
+       5. THEME, PERFORMANCE MODE & NAVIGATION
+       ========================================================================== */
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('perf-mode', state.perfMode);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#050609' : '#F1F3F8');
+
+      document.querySelectorAll('.theme-toggle-label').forEach(el => {
+        el.textContent = isDark ? 'ສະຫຼັບເປັນໂໝດແຈ້ງ' : 'ສະຫຼັບເປັນໂໝດມືດ';
+      });
+      document.getElementById('header-theme-icon-dark')?.classList.toggle('hidden', !isDark);
+      document.getElementById('header-theme-icon-light')?.classList.toggle('hidden', isDark);
+      document.getElementById('sw-perfMode')?.classList.toggle('is-on', state.perfMode);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      if (state.currentUser && state.db) {
+        updateDoc(refAdminUser(state.currentUser.uid), { themePref: state.theme }).catch(() => {});
+      }
+    }
+
+    function togglePerfMode() {
+      state.perfMode = !state.perfMode;
+      applyTheme();
+      showToast(state.perfMode ? 'ເປີດໂໝດເພີ່ມຄວາມລື່ນໄຫຼແລ້ວ' : 'ປິດໂໝດເພີ່ມຄວາມລື່ນໄຫຼແລ້ວ', 'info');
+    }
+
+    function updateMobileCapsule(tab) {
+      const track = document.getElementById('mobile-nav-track');
+      const pill = document.getElementById('mobile-capsule-pill');
+      if (!track || !pill) return;
+      const idx = MOBILE_TAB_ORDER.indexOf(tab);
+      if (idx < 0) {
+        pill.style.opacity = '0';
+        return;
+      }
+      pill.style.opacity = '1';
+      const btn = track.querySelector(`.mobile-nav-btn[data-mtab="${tab}"]`);
+      if (!btn) return;
+      const tRect = track.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      if (bRect.width <= 0) return;
+      pill.style.width = `${bRect.width.toFixed(1)}px`;
+      pill.style.transform = `translate3d(${(bRect.left - tRect.left).toFixed(1)}px, 0, 0)`;
+    }
+
+    function switchTab(tab) {
+      if (!TAB_TITLES[tab]) return;
+      state.activeTab = tab;
+
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('view-enter');
+      });
+      const panel = document.getElementById(`tab-${tab}`);
+      if (panel) {
+        panel.classList.remove('hidden');
+        void panel.offsetWidth;
+        panel.classList.add('view-enter');
+      }
+
+      document.querySelectorAll('.side-nav-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
+      document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.toggle('is-active', b.dataset.mtab === tab));
+      document.getElementById('topbar-title').textContent = TAB_TITLES[tab];
+
+      updateMobileCapsule(tab);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'control') renderControlView();
+      if (tab === 'players') renderPlayersList();
+      if (tab === 'tickets') renderTicketsList();
+      if (tab === 'admins') renderAdminsList();
+      if (tab === 'audit') renderAuditList();
+    }
+
+    /* ==========================================================================
+       6. MODALS
+       ========================================================================== */
+    function openModal(id) {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (!backdrop) return;
+      document.querySelectorAll('#modal-backdrop .modal-card').forEach(c => c.classList.add('hidden'));
+      const card = document.getElementById(id);
+      if (!card) return;
+      backdrop.classList.remove('hidden');
+      card.classList.remove('hidden');
+      void card.offsetWidth;
+      card.classList.add('modal-enter');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop')?.classList.add('hidden');
+      document.querySelectorAll('#modal-backdrop .modal-card').forEach(c => c.classList.add('hidden'));
+    }
+
+    function openActionConfirmModal({ title, desc, previewHtml = '', extraHtml = '', defaultReason = '', submitLabel = 'ຢືນຢັນຄຳສັ່ງ', danger = false, onSubmit }) {
+      document.getElementById('act-modal-title').textContent = title;
+      document.getElementById('act-modal-desc').textContent = desc || '';
+      const prevEl = document.getElementById('act-modal-preview');
+      prevEl.innerHTML = previewHtml;
+      prevEl.classList.toggle('hidden', !previewHtml);
+      const extraEl = document.getElementById('act-modal-extra-wrap');
+      extraEl.innerHTML = extraHtml;
+      extraEl.classList.toggle('hidden', !extraHtml);
+
+      const reasonInput = document.getElementById('act-modal-reason');
+      reasonInput.value = defaultReason;
+
+      const btn = document.getElementById('act-modal-submit');
+      btn.textContent = submitLabel;
+      btn.disabled = false;
+      btn.className = `tactile-btn flex-1 py-3 rounded-full text-white text-xs font-extrabold ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-accent-600 hover:bg-accent-700'}`;
+      btn.onclick = async () => {
+        const reason = reasonInput.value.trim();
+        if (reason.length < 2) {
+          showToast('ກະລຸນາລະບຸເຫດຜົນຢ່າງໜ້ອຍ 2 ຕົວອັກສອນ', 'warning');
+          reasonInput.focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'ກຳລັງບັນທຶກ...';
+        try {
+          await onSubmit(reason);
+          closeModal();
+        } catch (err) {
+          showToast(formatFirebaseError(err), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = submitLabel;
+        }
+      };
+
+      openModal('modal-action-confirm');
+    }
+
+    /* ==========================================================================
+       7. FIREBASE INITIALIZATION, GOOGLE AUTH & ADMIN SESSION REGISTRATION
+       ========================================================================== */
+    function setConnectionStatus(status, label) {
+      state.connectionStatus = status;
+      const loginDot = document.getElementById('login-fb-dot');
+      const loginTxt = document.getElementById('login-fb-status');
+      const hdrDot = document.getElementById('header-fb-dot');
+      const hdrTxt = document.getElementById('header-fb-text');
+      const hdrShort = document.getElementById('header-fb-short');
+
+      const dotCls = status === 'live' ? 'bg-emerald-400' : status === 'error' ? 'bg-rose-500' : 'bg-amber-400';
+      if (loginDot) loginDot.className = `w-2.5 h-2.5 rounded-full flex-shrink-0 ${dotCls}`;
+      if (loginTxt) loginTxt.textContent = label;
+      if (hdrDot) hdrDot.className = `w-2 h-2 rounded-full ${dotCls}`;
+      if (hdrTxt) hdrTxt.textContent = label;
+      if (hdrShort) hdrShort.textContent = status === 'live' ? 'ສົດ' : status === 'error' ? 'ຜິດພາດ' : 'ຊິງຄ໌';
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById('login-error-box');
+      const txt = document.getElementById('login-error-text');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+      }
+    }
+
+    async function initFirebaseApp() {
+      try {
+        document.getElementById('login-app-id-label').textContent = APP_ID;
+        document.getElementById('topbar-namespace').textContent = APP_ID;
+        document.getElementById('settings-appid-val').textContent = APP_ID;
+        document.querySelectorAll('.ns-inline').forEach(el => { el.textContent = APP_ID; });
+
+        state.fbApp = initializeApp(FIREBASE_CONFIG);
+        state.auth = getAuth(state.fbApp);
+        state.db = getFirestore(state.fbApp);
+        state.firebaseReady = true;
+        state.sessionDevice = detectDeviceSummary();
+        setConnectionStatus('live', 'ເຊື່ອມຕໍ່ Firebase ແລ້ວ');
+
+        // Handle redirect sign-in result if returning from mobile Google login
+        try {
+          await getRedirectResult(state.auth);
+        } catch (err) {
+          showLoginError(formatFirebaseError(err));
+        }
+
+        onAuthStateChanged(state.auth, async (user) => {
+          if (user) {
+            // Confirm Google provider (allow ANY Google account, zero domain/whitelist restriction)
+            const isGoogle = user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+            if (!isGoogle) {
+              showLoginError('ກະລຸນາເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Google ເທົ່ານັ້ນ');
+              await signOut(state.auth).catch(() => {});
+              return;
+            }
+            state.currentUser = user;
+            document.getElementById('login-error-box')?.classList.add('hidden');
+            enterAdminWorkspace(user);
+          } else {
+            teardownListeners();
+            state.currentUser = null;
+            state.sessionRegisteredUid = null;
+            document.getElementById('admin-shell').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+          }
+        });
+      } catch (err) {
+        state.firebaseReady = false;
+        setConnectionStatus('error', 'ເຊື່ອມຕໍ່ Firebase ບໍ່ສຳເລັດ');
+        showLoginError(formatFirebaseError(err));
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      if (!state.firebaseReady || !state.auth) {
+        showLoginError('Firebase ຍັງບໍ່ພ້ອມໃຊ້ງານ ກະລຸນາໂຫຼດໜ້າໃໝ່');
+        return;
+      }
+      const btn = document.getElementById('btn-google-login');
+      const lbl = document.getElementById('btn-google-login-label');
+      btn.disabled = true;
+      lbl.textContent = 'ກຳລັງເຂົ້າສູ່ລະບົບ...';
+      document.getElementById('login-error-box')?.classList.add('hidden');
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+
+      try {
+        await signInWithPopup(state.auth, provider);
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(state.auth, provider);
+          } catch (err2) {
+            showLoginError(formatFirebaseError(err2));
+          }
+        } else {
+          showLoginError(formatFirebaseError(err));
+        }
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = 'ເຂົ້າສູ່ລະບົບດ້ວຍ Google';
+      }
+    }
+
+    function confirmLogout() {
+      openActionConfirmModal({
+        title: 'ຢືນຢັນອອກຈາກລະບົບ',
+        desc: 'ທ່ານຕ້ອງການອອກຈາກ XO CONNECT CENTRAL ADMIN ບໍ່?',
+        defaultReason: 'ອອກຈາກລະບົບຕາມປົກກະຕິ',
+        submitLabel: 'ອອກຈາກລະບົບ',
+        danger: true,
+        onSubmit: async () => {
+          teardownListeners();
+          await signOut(state.auth);
+          showToast('ອອກຈາກລະບົບແລ້ວ', 'info');
+        }
+      });
+    }
+
+    /* Upsert admin user by UID — prevents duplicates & preserves firstLoginAt */
+    async function registerAdminUserSession(user) {
+      if (!user || !state.db || state.sessionRegisteredUid === user.uid) return;
+      state.sessionRegisteredUid = user.uid;
+      const now = Date.now();
+      const dev = state.sessionDevice || detectDeviceSummary();
+      const devKey = `${dev.model}|${dev.os}|${dev.browser}`;
+      const uRef = refAdminUser(user.uid);
+
+      try {
+        await runTransaction(state.db, async (tx) => {
+          const snap = await tx.get(uRef);
+          if (!snap.exists()) {
+            tx.set(uRef, {
+              uid: user.uid,
+              displayName: user.displayName || 'ຜູ້ໃຊ້ Google',
+              email: user.email || '',
+              photoURL: user.photoURL || '',
+              firstLoginAt: now,
+              lastLoginAt: now,
+              loginCount: 1,
+              lastDevice: { ...dev, key: devKey },
+              devices: [{ ...dev, key: devKey }],
+              themePref: state.theme,
+              commandCount: 0
+            });
+          } else {
+            const old = snap.data();
+            const existingDevices = Array.isArray(old.devices) ? [...old.devices] : [];
+            const foundIdx = existingDevices.findIndex(d => d.key === devKey);
+            if (foundIdx >= 0) existingDevices[foundIdx] = { ...dev, key: devKey };
+            else existingDevices.unshift({ ...dev, key: devKey });
+            if (existingDevices.length > 10) existingDevices.length = 10;
+
+            tx.update(uRef, {
+              displayName: user.displayName || old.displayName || 'ຜູ້ໃຊ້ Google',
+              email: user.email || old.email || '',
+              photoURL: user.photoURL || old.photoURL || '',
+              lastLoginAt: now,
+              loginCount: Number(old.loginCount || 0) + 1,
+              lastDevice: { ...dev, key: devKey },
+              devices: existingDevices
+            });
+          }
+        });
+
+        // Write login entry to immutable audit_logs
+        await writeAuditLog({
+          action: 'admin.login',
+          targetType: 'admin_user',
+          targetId: user.uid,
+          oldValue: null,
+          newValue: { email: user.email || '', model: dev.model, os: dev.os },
+          reason: 'ເຂົ້າສູ່ລະບົບແອັບແອດມິນດ້ວຍ Google',
+          result: 'success'
+        });
+      } catch (err) {
+        reportGlobalError('ບັນທຶກບັນຊີຜູ້ໃຊ້ແອດມິນບໍ່ສຳເລັດ', err);
+      }
+    }
+
+    async function writeAuditLog({ action, targetType, targetId, oldValue, newValue, reason, result = 'success', errorMessage = '' }) {
+      if (!state.db || !state.currentUser) return false;
+      const u = state.currentUser;
+      const payload = {
+        actorUid: u.uid,
+        actorName: u.displayName || 'ຜູ້ໃຊ້ Google',
+        actorEmail: u.email || '',
+        action: String(action || 'unknown'),
+        targetType: String(targetType || 'system'),
+        targetId: String(targetId || ''),
+        oldValue: safeJson(oldValue),
+        newValue: safeJson(newValue),
+        reason: String(reason || ''),
+        result: result === 'failed' ? 'failed' : 'success',
+        errorMessage: String(errorMessage || ''),
+        device: state.sessionDevice?.model || '',
+        timestamp: Date.now()
+      };
+      try {
+        await addDoc(colAuditLogs(), payload);
+        if (action !== 'admin.login' && result === 'success') {
+          runTransaction(state.db, async tx => {
+            const uRef = refAdminUser(u.uid);
+            const snap = await tx.get(uRef);
+            if (snap.exists()) tx.update(uRef, { commandCount: Number(snap.data().commandCount || 0) + 1, lastSeen: Date.now() });
+          }).catch(() => {});
+        }
+        return true;
+      } catch (err) {
+        reportGlobalError('ບັນທຶກ Audit Log ບໍ່ສຳເລັດ', err);
+        return false;
+      }
+    }
+
+    function enterAdminWorkspace(user) {
+      // Populate operator cards
+      const name = user.displayName || 'ຜູ້ໃຊ້ Google';
+      const email = user.email || '';
+      document.getElementById('sidebar-avatar').innerHTML = renderAvatar(name, user.photoURL);
+      document.getElementById('sidebar-user-name').textContent = name;
+      document.getElementById('sidebar-user-email').textContent = email;
+      document.getElementById('settings-avatar').innerHTML = renderAvatar(name, user.photoURL, 'text-sm');
+      document.getElementById('settings-user-name').textContent = name;
+      document.getElementById('settings-user-email').textContent = email;
+      document.getElementById('settings-user-uid').textContent = user.uid;
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('admin-shell').classList.remove('hidden');
+
+      registerAdminUserSession(user);
+      attachRealtimeListeners();
+      switchTab(state.activeTab || 'dashboard');
+      requestAnimationFrame(() => updateMobileCapsule(state.activeTab || 'dashboard'));
+    }
+
+    /* ==========================================================================
+       8. REAL-TIME FIRESTORE LISTENERS (RULE 2: NO orderBy/compound/limit)
+       ========================================================================== */
+    function teardownListeners() {
+      state.unsubs.forEach(fn => { try { fn(); } catch {} });
+      state.unsubs = [];
+    }
+
+    function attachRealtimeListeners() {
+      if (!state.db || !state.currentUser) return;
+      teardownListeners();
+      setConnectionStatus('connecting', 'ກຳລັງຊິງຄ໌ຂໍ້ມູນສົດ...');
+
+      const trackErr = (label) => (err) => {
+        setConnectionStatus('error', 'ມີຂໍ້ຜິດພາດໃນການຊິງຄ໌');
+        reportGlobalError(label, err);
+      };
+
+      // 1. system_control/config
+      state.unsubs.push(onSnapshot(refConfig(), (snap) => {
+        state.config = mergeControlConfig(snap.exists() ? snap.data() : {});
+        state.loaded.config = true;
+        setConnectionStatus('live', 'ເຊື່ອມຕໍ່ສົດ');
+        renderStatusStrip();
+        renderDashboard();
+        if (state.activeTab === 'control') renderControlView();
+      }, trackErr('ອ່ານ system_control/config')));
+
+      // 2. system_control_backups
+      state.unsubs.push(onSnapshot(colBackups(), (snap) => {
+        state.configBackups = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      }, (err) => console.warn('Backups listener:', err)));
+
+      // 3. announcements
+      state.unsubs.push(onSnapshot(colAnnouncements(), (snap) => {
+        state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        state.loaded.announcements = true;
+        if (state.activeTab === 'control') renderAnnouncementsList();
+      }, trackErr('ອ່ານ announcements')));
+
+      // 4. players
+      state.unsubs.push(onSnapshot(colPlayers(), (snap) => {
+        state.players = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+        state.loaded.players = true;
+        renderDashboard();
+        if (state.activeTab === 'players') renderPlayersList();
+      }, trackErr('ອ່ານ players')));
+
+      // 5. account_controls
+      state.unsubs.push(onSnapshot(colAccountControls(), (snap) => {
+        const map = {};
+        snap.docs.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
+        state.accountControls = map;
+        state.loaded.controls = true;
+        renderDashboard();
+        if (state.activeTab === 'players') renderPlayersList();
+        if (state.activePlayerUid && !document.getElementById('modal-player-detail').classList.contains('hidden')) {
+          openPlayerDetail(state.activePlayerUid, true);
+        }
+      }, trackErr('ອ່ານ account_controls')));
+
+      // 6. rooms (read-only live monitor)
+      state.unsubs.push(onSnapshot(colRooms(), (snap) => {
+        state.rooms = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.updatedAt || b.createdAt || 0) - Number(a.updatedAt || a.createdAt || 0));
+        state.loaded.rooms = true;
+        renderDashboard();
+      }, trackErr('ອ່ານ rooms')));
+
+      // 7. matchmaking queue
+      state.unsubs.push(onSnapshot(colMatchmaking(), (snap) => {
+        state.matchmaking = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .filter(x => x.status === 'searching' && (Date.now() - Number(x.createdAt || 0) < 90000));
+        state.loaded.matchmaking = true;
+        renderDashboard();
+      }, (err) => console.warn('Matchmaking listener:', err)));
+
+      // 8. support_tickets
+      state.unsubs.push(onSnapshot(colTickets(), (snap) => {
+        state.tickets = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        state.loaded.tickets = true;
+        updateTicketBadges();
+        renderDashboard();
+        if (state.activeTab === 'tickets') renderTicketsList();
+        if (state.activeTicketId && !document.getElementById('modal-ticket-detail').classList.contains('hidden')) {
+          openTicketDetail(state.activeTicketId, true);
+        }
+      }, trackErr('ອ່ານ support_tickets')));
+
+      // 9. admin_users
+      state.unsubs.push(onSnapshot(colAdminUsers(), (snap) => {
+        state.adminUsers = snap.docs.map(d => ({ uid: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.lastLoginAt || 0) - Number(a.lastLoginAt || 0));
+        state.loaded.admins = true;
+        // Restore saved theme preference on initial load
+        const me = state.adminUsers.find(a => a.uid === state.currentUser?.uid);
+        if (me && (me.themePref === 'light' || me.themePref === 'dark') && me.themePref !== state.theme) {
+          state.theme = me.themePref;
+          applyTheme();
+        }
+        renderDashboard();
+        if (state.activeTab === 'admins') renderAdminsList();
+      }, trackErr('ອ່ານ admin_users')));
+
+      // 10. audit_logs (immutable)
+      state.unsubs.push(onSnapshot(colAuditLogs(), (snap) => {
+        state.auditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+        state.loaded.audit = true;
+        renderDashboard();
+        if (state.activeTab === 'audit') renderAuditList();
+      }, trackErr('ອ່ານ audit_logs')));
+    }
+
+    function manualRefreshAll() {
+      if (!state.currentUser || !state.db) return;
+      dismissErrorStrip();
+      attachRealtimeListeners();
+      showToast('ກຳລັງໂຫຼດຂໍ້ມູນສົດໃໝ່...', 'info');
+    }
+
+    /* ==========================================================================
+       9. DASHBOARD RENDERING
+       ========================================================================== */
+    function updateTicketBadges() {
+      const openCount = state.tickets.filter(t => (t.status || 'open') === 'open').length;
+      const sideBadge = document.getElementById('side-open-tickets-badge');
+      const mobDot = document.getElementById('mob-open-tickets-dot');
+      if (sideBadge) {
+        sideBadge.textContent = String(openCount);
+        sideBadge.classList.toggle('hidden', openCount === 0);
+      }
+      if (mobDot) mobDot.classList.toggle('hidden', openCount === 0);
+    }
+
+    function renderStatusStrip() {
+      const strip = document.getElementById('live-status-strip');
+      const inner = document.getElementById('live-status-strip-inner');
+      const text = document.getElementById('live-status-strip-text');
+      if (!strip || !inner || !text) return;
+
+      const c = state.config;
+      if (c.emergencyStop) {
+        strip.classList.remove('hidden');
+        inner.className = 'max-w-6xl mx-auto rounded-2xl border border-rose-500/50 bg-rose-500/20 text-rose-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-bold';
+        text.textContent = 'ແຈ້ງເຕືອນ: ລະບົບຢູ່ໃນສະຖານະຢຸດສຸກເສີນ (Emergency Stop)';
+      } else if (c.globalMaintenance?.active || c.systemEnabled === false) {
+        strip.classList.remove('hidden');
+        inner.className = 'max-w-6xl mx-auto rounded-2xl border border-amber-500/45 bg-amber-500/15 text-amber-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-bold';
+        text.textContent = `ລະບົບກຳລັງປິດປັບປຸງ: ${c.globalMaintenance?.reason || c.globalMaintenance?.title || 'Maintenance Mode'}`;
+      } else if (c.gracefulDrain) {
+        strip.classList.remove('hidden');
+        inner.className = 'max-w-6xl mx-auto rounded-2xl border border-sky-500/40 bg-sky-500/15 text-sky-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-bold';
+        text.textContent = 'ລະບົບກຳລັງຢູ່ໃນໂໝດ Graceful Drain (ລະບາຍຜູ້ຫຼິ້ນ)';
+      } else {
+        strip.classList.add('hidden');
+      }
+    }
+
+    function getServerStatusInfo() {
+      const c = state.config;
+      if (!state.loaded.config) return { text: 'ກຳລັງໂຫຼດ', cls: 'opacity-70', sub: 'ກຳລັງອ່ານ config...' };
+      if (c.emergencyStop) return { text: 'ຢຸດສຸກເສີນ', cls: 'text-rose-400', sub: 'Emergency Stop' };
+      if (c.systemEnabled === false) return { text: 'ປິດລະບົບ', cls: 'text-rose-400', sub: 'ປິດການໃຫ້ບໍລິການ' };
+      if (c.globalMaintenance?.active) return { text: 'ປິດປັບປຸງ', cls: 'text-amber-400', sub: 'Maintenance Mode' };
+      if (c.readOnlyMode) return { text: 'ອ່ານຢ່າງດຽວ', cls: 'text-amber-400', sub: 'Read-only Mode' };
+      if (c.gracefulDrain) return { text: 'ກຳລັງລະບາຍ', cls: 'text-sky-400', sub: 'Graceful Drain' };
+      return { text: 'ປົກກະຕິ', cls: 'text-emerald-400', sub: 'ເປີດໃຫ້ບໍລິການເຕັມຮູບແບບ' };
+    }
+
+    function renderDashboard() {
+      // KPIs
+      document.getElementById('kpi-total-players').textContent = state.loaded.players ? String(state.players.length) : '--';
+      document.getElementById('kpi-total-players-sub').textContent = state.loaded.players
+        ? `ໂປຣໄຟລ໌ຄົບ: ${state.players.filter(p => p.profileCompleted).length}`
+        : 'ກຳລັງໂຫຼດຂໍ້ມູນ...';
+
+      const onlineCount = state.players.filter(isPlayerOnline).length;
+      document.getElementById('kpi-online-players').textContent = state.loaded.players ? String(onlineCount) : '--';
+
+      const controls = Object.values(state.accountControls);
+      const suspendedCount = controls.filter(c => c.status === 'suspended').length;
+      const bannedCount = controls.filter(c => c.status === 'banned').length;
+      document.getElementById('kpi-restricted').textContent = state.loaded.controls ? String(suspendedCount + bannedCount) : '--';
+      document.getElementById('kpi-restricted-sub').textContent = state.loaded.controls
+        ? `ລະງັບ: ${suspendedCount} • ແບນ: ${bannedCount}`
+        : 'ກຳລັງໂຫຼດ...';
+
+      const srv = getServerStatusInfo();
+      const srvEl = document.getElementById('kpi-server-status');
+      srvEl.textContent = srv.text;
+      srvEl.className = `text-lg sm:text-xl font-extrabold tracking-tight truncate ${srv.cls}`;
+      document.getElementById('kpi-server-sub').textContent = srv.sub;
+
+      const fbEl = document.getElementById('kpi-firebase-status');
+      if (state.connectionStatus === 'live') {
+        fbEl.textContent = 'ເຊື່ອມຕໍ່ສົດ';
+        fbEl.className = 'text-lg sm:text-xl font-extrabold tracking-tight truncate text-emerald-400';
+      } else if (state.connectionStatus === 'error') {
+        fbEl.textContent = 'ຂັດຂ້ອງ';
+        fbEl.className = 'text-lg sm:text-xl font-extrabold tracking-tight truncate text-rose-400';
+      } else {
+        fbEl.textContent = 'ກຳລັງເຊື່ອມ';
+        fbEl.className = 'text-lg sm:text-xl font-extrabold tracking-tight truncate text-amber-400';
+      }
+
+      const openTk = state.tickets.filter(t => (t.status || 'open') === 'open').length;
+      document.getElementById('kpi-tickets-total').textContent = state.loaded.tickets ? String(state.tickets.length) : '--';
+      document.getElementById('kpi-tickets-sub').textContent = state.loaded.tickets ? `ເປີດຢູ່: ${openTk} ລາຍການ` : 'ກຳລັງໂຫຼດ...';
+
+      const playingRooms = state.rooms.filter(r => r.status === 'playing').length;
+      const waitingRooms = state.rooms.filter(r => r.status === 'waiting').length;
+      document.getElementById('kpi-rooms-total').textContent = state.loaded.rooms ? String(state.rooms.length) : '--';
+      document.getElementById('kpi-rooms-sub').textContent = state.loaded.rooms
+        ? `ຫຼິ້ນຢູ່: ${playingRooms} • ລໍຖ້າ: ${waitingRooms}`
+        : 'ກຳລັງໂຫຼດ...';
+
+      document.getElementById('kpi-admins-total').textContent = state.loaded.admins ? String(state.adminUsers.length) : '--';
+
+      // Services Grid
+      const svcBox = document.getElementById('dashboard-services-grid');
+      if (svcBox) {
+        svcBox.innerHTML = SERVICE_META.slice(0, 7).map(s => {
+          const isOpen = (state.config.services?.[s.key]?.status || 'open') === 'open' && !state.config.globalMaintenance?.active && !state.config.emergencyStop;
+          return `
+            <div class="surface-elevated rounded-2xl p-2.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400' : 'bg-rose-500'}"></span>
+                <span class="text-[10px] font-bold ${isOpen ? 'text-emerald-400' : 'text-rose-400'}">${isOpen ? 'ເປີດ' : 'ປິດ'}</span>
+              </div>
+              <div class="text-[11px] font-bold truncate">${escapeHtml(s.label)}</div>
+            </div>`;
+        }).join('');
+      }
+
+      // Active Rooms
+      const roomsBox = document.getElementById('dashboard-rooms-list');
+      const liveRooms = state.rooms.filter(r => r.status === 'playing' || r.status === 'waiting');
+      document.getElementById('dash-rooms-live-pill').textContent = `${liveRooms.length} ຫ້ອງ`;
+      if (roomsBox) {
+        if (!state.loaded.rooms) roomsBox.innerHTML = loadingSkeletonRows(2);
+        else if (!liveRooms.length) roomsBox.innerHTML = emptyStateHtml('ບໍ່ມີຫ້ອງເກມທີ່ກຳລັງແຂ່ງຂັນ', 'ຫ້ອງເກມໃໝ່ຈະສະແດງທີ່ນີ້ແບບສົດ');
+        else {
+          roomsBox.innerHTML = liveRooms.slice(0, 12).map(r => {
+            const pX = r.playerX?.name || 'ລໍຖ້າ...';
+            const pO = r.playerO?.name || 'ລໍຖ້າ...';
+            const stCls = r.status === 'playing' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400';
+            const stLbl = r.status === 'playing' ? 'ກຳລັງຫຼິ້ນ' : 'ລໍຖ້າຄູ່ແຂ່ງ';
+            return `
+              <div class="surface-elevated rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-extrabold text-accent-400">#${escapeHtml(r.roomId || r.id)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stCls}">${stLbl}</span>
+                  </div>
+                  <div class="truncate opacity-80 mt-0.5">${escapeHtml(pX)} <span class="opacity-50">vs</span> ${escapeHtml(pO)}</div>
+                </div>
+                <div class="text-right flex-shrink-0 font-num">
+                  <div class="font-bold">${Number(r.scores?.X || 0)} - ${Number(r.scores?.O || 0)}</div>
+                  <div class="text-[10px] opacity-55">ຮອບ ${Number(r.round || 1)}</div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      // Province breakdown chart (pure crisp SVG/CSS bars)
+      document.getElementById('dash-matchmaking-badge').textContent = `ຄິວຈັບຄູ່: ${state.matchmaking.length}`;
+      const provBox = document.getElementById('dashboard-province-chart');
+      if (provBox) {
+        if (!state.loaded.players) provBox.innerHTML = loadingSkeletonRows(3);
+        else if (!state.players.length) provBox.innerHTML = emptyStateHtml('ຍັງບໍ່ມີຂໍ້ມູນຜູ້ຫຼິ້ນ');
+        else {
+          const counts = {};
+          state.players.forEach(p => {
+            const prov = p.province || 'ບໍ່ໄດ້ລະບຸ';
+            counts[prov] = (counts[prov] || 0) + 1;
+          });
+          const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+          const max = Math.max(1, sorted[0][1]);
+          provBox.innerHTML = sorted.slice(0, 10).map(([prov, cnt]) => {
+            const pct = Math.max(4, Math.round((cnt / max) * 100));
+            return `
+              <div class="space-y-1 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold truncate">${escapeHtml(prov)}</span>
+                  <span class="font-num font-bold opacity-80 flex-shrink-0">${cnt} ຄົນ</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-500/15 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-tealx-500 to-accent-500" style="width:${pct}%"></div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      // Latest tickets preview
+      const dtBox = document.getElementById('dashboard-tickets-list');
+      if (dtBox) {
+        if (!state.loaded.tickets) dtBox.innerHTML = loadingSkeletonRows(2);
+        else if (!state.tickets.length) dtBox.innerHTML = emptyStateHtml('ຍັງບໍ່ມີລາຍງານບັນຫາ');
+        else {
+          dtBox.innerHTML = state.tickets.slice(0, 4).map(t => {
+            const sm = TICKET_STATUS_META[t.status || 'open'] || TICKET_STATUS_META.open;
+            return `
+              <button type="button" onclick="openTicketDetail('${escapeHtml(t.id)}')" class="tactile-btn w-full text-left surface-elevated rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${escapeHtml(t.subject || t.id)}</div>
+                  <div class="text-[10px] opacity-60 truncate">${escapeHtml(t.reporterName || 'ບໍ່ລະບຸຊື່')} • ${formatDateTime(t.createdAt)}</div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold flex-shrink-0 ${sm.cls}">${sm.label}</span>
+              </button>`;
+          }).join('');
+        }
+      }
+
+      // Latest audit preview
+      const daBox = document.getElementById('dashboard-audit-list');
+      if (daBox) {
+        if (!state.loaded.audit) daBox.innerHTML = loadingSkeletonRows(2);
+        else if (!state.auditLogs.length) daBox.innerHTML = emptyStateHtml('ຍັງບໍ່ມີປະຫວັດຄຳສັ່ງ');
+        else {
+          daBox.innerHTML = state.auditLogs.slice(0, 4).map(l => `
+            <div class="surface-elevated rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold truncate">${escapeHtml(ACTION_LABELS[l.action] || l.action)}</div>
+                <div class="text-[10px] opacity-60 truncate">${escapeHtml(l.actorName || l.actorEmail)} • ${formatDateTime(l.timestamp)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${l.result === 'success' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${l.result === 'success' ? 'ສຳເລັດ' : 'ລົ້ມເຫຼວ'}</span>
+            </div>`).join('');
+        }
+      }
+    }
+
+    /* ==========================================================================
+       10. CENTRAL SYSTEM CONTROL VIEW & VERIFIED FIRESTORE WRITES
+       ========================================================================== */
+    function renderControlView() {
+      const c = state.config;
+      document.getElementById('sw-systemEnabled').classList.toggle('is-on', c.systemEnabled !== false && !c.emergencyStop);
+      document.getElementById('ctrl-desc-system').textContent = (c.systemEnabled !== false && !c.emergencyStop) ? 'ເປີດໃຫ້ບໍລິການ' : 'ປິດລະບົບຊົ່ວຄາວ';
+      document.getElementById('sw-maintenance').classList.toggle('is-on', Boolean(c.globalMaintenance?.active));
+      document.getElementById('sw-gracefulDrain').classList.toggle('is-on', Boolean(c.gracefulDrain));
+      document.getElementById('sw-readOnlyMode').classList.toggle('is-on', Boolean(c.readOnlyMode));
+
+      const emBtn = document.getElementById('btn-emergency-stop');
+      const emDesc = document.getElementById('emergency-stop-desc');
+      if (c.emergencyStop) {
+        emBtn.textContent = 'ຍົກເລີກ Emergency Stop';
+        emBtn.className = 'tactile-btn rounded-full px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-lg flex-shrink-0';
+        emDesc.textContent = 'ລະບົບກຳລັງຖືກຢຸດສຸກເສີນຢູ່ — ກົດເພື່ອກູ້ຄືນການໃຫ້ບໍລິການປົກກະຕິ';
+      } else {
+        emBtn.textContent = 'ຢຸດລະບົບສຸກເສີນ';
+        emBtn.className = 'tactile-btn rounded-full px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-lg shadow-rose-600/25 flex-shrink-0';
+        emDesc.textContent = 'ຈະປິດທຸກບໍລິການອອນໄລນ໌ ແລະ ເປີດໜ້າປິດປັບປຸງທັນທີໃນແອັບເກມທຸກເຄື່ອງ';
+      }
+
+      // Render individual service toggles
+      const grid = document.getElementById('service-switches-grid');
+      if (grid) {
+        grid.innerHTML = SERVICE_META.map(s => {
+          const isOpen = (c.services?.[s.key]?.status || 'open') === 'open';
+          return `
+            <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-bold truncate">${escapeHtml(s.label)}</div>
+                <div class="text-[11px] opacity-60 flex items-center gap-1.5 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-emerald-400' : 'bg-rose-500'}"></span>
+                  <span>${escapeHtml(s.desc)} • ${isOpen ? 'ເປີດ' : 'ປິດ'}</span>
+                </div>
+              </div>
+              <button type="button" onclick="promptServiceToggle('${s.key}')" class="ios-switch ${isOpen ? 'is-on' : ''}" aria-label="${escapeHtml(s.label)}"><span class="ios-switch-knob"></span></button>
+            </div>`;
+        }).join('');
+      }
+
+      // Populate maintenance inputs only when not actively focused
+      const activeId = document.activeElement?.id || '';
+      if (activeId !== 'maint-title') document.getElementById('maint-title').value = c.globalMaintenance?.title || '';
+      if (activeId !== 'maint-reason') document.getElementById('maint-reason').value = c.globalMaintenance?.reason || '';
+      if (activeId !== 'maint-details') document.getElementById('maint-details').value = c.globalMaintenance?.details || '';
+      if (activeId !== 'maint-end') document.getElementById('maint-end').value = formatDateTimeLocalInput(c.globalMaintenance?.estimatedEnd);
+      if (activeId !== 'maint-reopen') document.getElementById('maint-reopen').value = formatDateTimeLocalInput(c.globalMaintenance?.reopenAt);
+
+      renderAnnouncementsList();
+    }
+
+    /* Core atomic & verified writer for system_control/config */
+    async function commitControlUpdate({ action, patchBuilder, reason }) {
+      if (!state.db || !state.currentUser) throw new Error('ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ');
+      const cfgRef = refConfig();
+      let oldCfg = null;
+      let nextCfg = null;
+
+      try {
+        // 1. Read fresh snapshot from Firebase
+        const beforeSnap = await getDoc(cfgRef);
+        oldCfg = mergeControlConfig(beforeSnap.exists() ? beforeSnap.data() : {});
+
+        // 2. Save rollback backup snapshot
+        try {
+          await addDoc(colBackups(), {
+            action,
+            reason,
+            snapshotJson: JSON.stringify(oldCfg),
+            createdAt: Date.now(),
+            createdByUid: state.currentUser.uid,
+            createdByName: state.currentUser.displayName || 'ຜູ້ໃຊ້ Google',
+            createdByEmail: state.currentUser.email || ''
+          });
+        } catch (bkErr) {
+          console.warn('Could not save config backup:', bkErr);
+        }
+
+        // 3. Compute next merged config
+        nextCfg = patchBuilder(JSON.parse(JSON.stringify(oldCfg)));
+        nextCfg.updatedAt = Date.now();
+        nextCfg.updatedBy = {
+          uid: state.currentUser.uid,
+          name: state.currentUser.displayName || 'ຜູ້ໃຊ້ Google',
+          email: state.currentUser.email || ''
+        };
+
+        // 4. Write to Firestore
+        await setDoc(cfgRef, nextCfg, { merge: true });
+
+        // 5. Read back to verify persistence
+        const verifySnap = await getDoc(cfgRef);
+        if (!verifySnap.exists()) throw new Error('ບໍ່ພົບເອກະສານຫຼັງການບັນທຶກ');
+
+        // 6. Log immutable audit record
+        await writeAuditLog({
+          action,
+          targetType: 'system_control',
+          targetId: 'config',
+          oldValue: oldCfg,
+          newValue: nextCfg,
+          reason,
+          result: 'success'
+        });
+
+        showToast('ບັນທຶກ ແລະ ຢືນຢັນຜົນໃນ Firebase ສຳເລັດ', 'success');
+      } catch (err) {
+        await writeAuditLog({
+          action,
+          targetType: 'system_control',
+          targetId: 'config',
+          oldValue: oldCfg,
+          newValue: nextCfg,
+          reason,
+          result: 'failed',
+          errorMessage: formatFirebaseError(err)
+        });
+        throw err;
+      }
+    }
+
+    function promptControlToggle(field) {
+      const c = state.config;
+      const labelMap = {
+        systemEnabled: { name: 'ສະຖານະລະບົບເກມຫຼັກ', next: !(c.systemEnabled !== false && !c.emergencyStop) },
+        gracefulDrain: { name: 'ໂໝດ Graceful Drain', next: !c.gracefulDrain },
+        readOnlyMode: { name: 'ໂໝດອ່ານຢ່າງດຽວ (Read-only Mode)', next: !c.readOnlyMode }
+      };
+      const meta = labelMap[field];
+      if (!meta) return;
+      const verb = meta.next ? 'ເປີດ' : 'ປິດ';
+
+      openActionConfirmModal({
+        title: `${verb} ${meta.name}`,
+        desc: 'ການປ່ຽນແປງນີ້ຈະບັນທຶກລົງ Firebase ແບບສົດ ແລະ ສົ່ງຜົນຕໍ່ຜູ້ຫຼິ້ນທັນທີ',
+        previewHtml: `<div>ຄ່າເດີມ: <b>${meta.next ? 'ປິດ' : 'ເປີດ'}</b> → ຄ່າໃໝ່: <b class="${meta.next ? 'text-emerald-400' : 'text-rose-400'}">${verb}</b></div>`,
+        defaultReason: `${verb}${meta.name}`,
+        danger: field === 'systemEnabled' && !meta.next,
+        onSubmit: async (reason) => {
+          await commitControlUpdate({
+            action: 'system_control.toggle',
+            reason,
+            patchBuilder: (cfg) => {
+              cfg[field] = meta.next;
+              if (field === 'systemEnabled') {
+                if (!meta.next) {
+                  cfg.globalMaintenance.active = true;
+                  cfg.globalMaintenance.startedAt = Date.now();
+                  cfg.globalMaintenance.reason = reason;
+                } else {
+                  cfg.emergencyStop = false;
+                  cfg.globalMaintenance.active = false;
+                }
+              }
+              return cfg;
+            }
+          });
+        }
+      });
+    }
+
+    function promptMaintenanceToggle() {
+      const next = !state.config.globalMaintenance?.active;
+      openActionConfirmModal({
+        title: next ? 'ເປີດໂໝດປິດປັບປຸງ (Maintenance Mode)' : 'ປິດໂໝດປິດປັບປຸງ',
+        desc: next ? 'ແອັບເກມຈະສະແດງໜ້າປິດປັບປຸງ ແລະ ຢຸດການຫຼິ້ນອອນໄລນ໌ຊົ່ວຄາວ' : 'ແອັບເກມຈະກັບມາເປີດໃຊ້ງານໄດ້ຕາມປົກກະຕິ',
+        defaultReason: next ? 'ປິດປັບປຸງລະບົບຊົ່ວຄາວ' : 'ສຳເລັດການປັບປຸງລະບົບ',
+        danger: next,
+        onSubmit: async (reason) => {
+          await commitControlUpdate({
+            action: 'system_control.maintenance',
+            reason,
+            patchBuilder: (cfg) => {
+              cfg.globalMaintenance.active = next;
+              cfg.globalMaintenance.reason = next ? (cfg.globalMaintenance.reason || reason) : '';
+              cfg.globalMaintenance.startedAt = next ? Date.now() : null;
+              if (!next) cfg.emergencyStop = false;
+              return cfg;
+            }
+          });
+        }
+      });
+    }
+
+    function promptServiceToggle(key) {
+      const meta = SERVICE_META.find(s => s.key === key);
+      if (!meta) return;
+      const isOpen = (state.config.services?.[key]?.status || 'open') === 'open';
+      const nextStatus = isOpen ? 'closed' : 'open';
+      const verb = nextStatus === 'open' ? 'ເປີດ' : 'ປິດ';
+
+      openActionConfirmModal({
+        title: `${verb}ບໍລິການ: ${meta.label}`,
+        desc: `ຄ່າປ່ຽນແປງຈະຂຽນໃສ່ services.${key}.status (${meta.desc})`,
+        previewHtml: `<div>ຄ່າເດີມ: <b>${isOpen ? 'ເປີດ (open)' : 'ປິດ (closed)'}</b> → ຄ່າໃໝ່: <b class="${nextStatus === 'open' ? 'text-emerald-400' : 'text-rose-400'}">${verb} (${nextStatus})</b></div>`,
+        defaultReason: `${verb}ບໍລິການ ${meta.label}`,
+        danger: nextStatus === 'closed',
+        onSubmit: async (reason) => {
+          await commitControlUpdate({
+            action: 'system_control.service',
+            reason,
+            patchBuilder: (cfg) => {
+              cfg.services[key] = {
+                ...(cfg.services[key] || {}),
+                status: nextStatus,
+                reason: nextStatus === 'closed' ? reason : ''
+              };
+              if (key === 'registration') cfg.registrationOpen = nextStatus === 'open';
+              return cfg;
+            }
+          });
+        }
+      });
+    }
+
+    function promptEmergencyStop() {
+      const active = Boolean(state.config.emergencyStop);
+      openActionConfirmModal({
+        title: active ? 'ຍົກເລີກການຢຸດສຸກເສີນ' : 'ຢືນຢັນຢຸດລະບົບສຸກເສີນ (Emergency Stop)',
+        desc: active
+          ? 'ລະບົບຈະກູ້ຄືນສະຖານະບໍລິການທັງໝົດໃຫ້ເປີດຕາມປົກກະຕິ'
+          : 'ຄຳສັ່ງນີ້ຈະປິດທຸກບໍລິການອອນໄລນ໌ ແລະ ບັງຄັບໜ້າປິດປັບປຸງທັນທີໃນເກມທຸກເຄື່ອງ!',
+        defaultReason: active ? 'ແກ້ໄຂເຫດສຸກເສີນສຳເລັດແລ້ວ' : 'ຢຸດສຸກເສີນເພື່ອປ້ອງກັນຄວາມເສຍຫາຍ',
+        submitLabel: active ? 'ເປີດລະບົບຄືນ' : 'ຢຸດລະບົບທັນທີ',
+        danger: !active,
+        onSubmit: async (reason) => {
+          await commitControlUpdate({
+            action: 'system_control.emergency_stop',
+            reason,
+            patchBuilder: (cfg) => {
+              if (!active) {
+                cfg.emergencyStop = true;
+                cfg.systemEnabled = false;
+                cfg.registrationOpen = false;
+                cfg.globalMaintenance = {
+                  ...cfg.globalMaintenance,
+                  active: true,
+                  title: 'ລະບົບຖືກຢຸດສຸກເສີນຊົ່ວຄາວ',
+                  reason,
+                  startedAt: Date.now()
+                };
+                SERVICE_META.forEach(s => {
+                  cfg.services[s.key] = { status: 'closed', reason, reopenAt: null };
+                });
+              } else {
+                cfg.emergencyStop = false;
+                cfg.systemEnabled = true;
+                cfg.registrationOpen = true;
+                cfg.globalMaintenance = { ...cfg.globalMaintenance, active: false, reason: '' };
+                SERVICE_META.forEach(s => {
+                  cfg.services[s.key] = { status: 'open', reason: '', reopenAt: null };
+                });
+              }
+              return cfg;
+            }
+          });
+        }
+      });
+    }
+
+    function saveMaintenanceDetails() {
+      const title = document.getElementById('maint-title').value.trim() || 'ລະບົບກຳລັງປິດປັບປຸງ';
+      const reasonText = document.getElementById('maint-reason').value.trim();
+      const details = document.getElementById('maint-details').value.trim();
+      const estimatedEnd = parseDateTimeLocalInput(document.getElementById('maint-end').value);
+      const reopenAt = parseDateTimeLocalInput(document.getElementById('maint-reopen').value);
+
+      openActionConfirmModal({
+        title: 'ບັນທຶກຂໍ້ຄວາມປິດປັບປຸງ',
+        desc: 'ຂໍ້ມູນນີ້ຈະສະແດງໃນແອັບເກມເມື່ອເປີດ Maintenance Mode',
+        defaultReason: 'ອັບເດດຂໍ້ຄວາມແຈ້ງປິດປັບປຸງ',
+        onSubmit: async (reason) => {
+          await commitControlUpdate({
+            action: 'system_control.maintenance_notice',
+            reason,
+            patchBuilder: (cfg) => {
+              cfg.globalMaintenance = {
+                ...cfg.globalMaintenance,
+                title,
+                reason: reasonText,
+                details,
+                estimatedEnd,
+                reopenAt
+              };
+              return cfg;
+            }
+          });
+        }
+      });
+    }
+
+    function openRollbackModal() {
+      const list = document.getElementById('rollback-list');
+      if (!state.configBackups.length) {
+        list.innerHTML = emptyStateHtml('ຍັງບໍ່ມີສຳເນົາຄ່າກ່ອນໜ້າ', 'ລະບົບຈະສ້າງສຳເນົາອັດຕະໂນມັດທຸກຄັ້ງທີ່ແກ້ໄຂການຕັ້ງຄ່າ');
+      } else {
+        list.innerHTML = state.configBackups.slice(0, 20).map(b => `
+          <div class="surface-elevated rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="min-w-0 space-y-0.5">
+              <div class="font-bold truncate">${escapeHtml(ACTION_LABELS[b.action] || b.action)}</div>
+              <div class="opacity-70 truncate">ເຫດຜົນ: ${escapeHtml(b.reason || '-')}</div>
+              <div class="text-[10px] opacity-55">${escapeHtml(b.createdByName || '')} • ${formatDateTime(b.createdAt)}</div>
+            </div>
+            <button type="button" onclick="promptRollbackTo('${escapeHtml(b.id)}')" class="tactile-btn rounded-full px-4 py-2 bg-tealx-600 text-white font-bold flex-shrink-0">ກູ້ຄືນຄ່ານີ້</button>
+          </div>`).join('');
+      }
+      openModal('modal-rollback');
+    }
+
+    function promptRollbackTo(backupId) {
+      const b = state.configBackups.find(x => x.id === backupId);
+      if (!b) return;
+      let parsed = null;
+      try { parsed = JSON.parse(b.snapshotJson); } catch { showToast('ຂໍ້ມູນສຳເນົາເສຍຫາຍ', 'error'); return; }
+      openActionConfirmModal({
+        title: 'ຢືນຢັນການກູ້ຄືນຄ່າກ່ອນໜ້າ',
+        desc: `ຈະນຳຄ່າຈາກວັນທີ ${formatDateTime(b.createdAt)} ກັບໄປໃຊ້ແທນຄ່າປັດຈຸບັນ`,
+        defaultReason: `ກູ້ຄືນຄ່າກ່ອນໜ້າ (${formatDateTime(b.createdAt)})`,
+        submitLabel: 'ກູ້ຄືນດຽວນີ້',
+        onSubmit: async (reason) => {
+          await commitControlUpdate({
+            action: 'system_control.rollback',
+            reason,
+            patchBuilder: () => mergeControlConfig(parsed)
+          });
+        }
+      });
+    }
+
+    /* Announcements CRUD */
+    function renderAnnouncementsList() {
+      const box = document.getElementById('announcements-list');
+      if (!box) return;
+      if (!state.loaded.announcements) { box.innerHTML = loadingSkeletonRows(2); return; }
+      if (!state.announcements.length) {
+        box.innerHTML = emptyStateHtml('ຍັງບໍ່ມີປະກາດ', 'ກົດ "ສ້າງປະກາດໃໝ່" ເພື່ອສົ່ງຂໍ້ຄວາມຫາຜູ້ຫຼິ້ນ');
+        return;
+      }
+      box.innerHTML = state.announcements.map(a => {
+        const active = a.active !== false;
+        const sevCls = a.severity === 'urgent' ? 'text-rose-400 bg-rose-500/15' : a.severity === 'warning' ? 'text-amber-400 bg-amber-500/15' : 'text-sky-400 bg-sky-500/15';
+        const sevLbl = a.severity === 'urgent' ? 'ດ່ວນ' : a.severity === 'warning' ? 'ແຈ້ງເຕືອນ' : 'ທົ່ວໄປ';
+        return `
+          <div class="surface-elevated rounded-2xl p-4 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold">${escapeHtml(a.title || 'ປະກາດ')}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${sevCls}">${sevLbl}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${active ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-500/20 text-slate-400'}">${active ? 'ກຳລັງສະແດງ' : 'ປິດຢູ່'}</span>
+                </div>
+                <p class="text-xs opacity-75 mt-1 leading-relaxed break-words">${escapeHtml(a.message || '')}</p>
+                <div class="text-[10px] opacity-50 mt-1">${formatDateTime(a.updatedAt || a.createdAt)}</div>
+              </div>
+              <button type="button" onclick="toggleAnnouncementActive('${escapeHtml(a.id)}')" class="ios-switch ${active ? 'is-on' : ''}" aria-label="ເປີດ/ປິດປະກາດ"><span class="ios-switch-knob"></span></button>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="openAnnouncementModal('${escapeHtml(a.id)}')" class="tactile-btn surface-card px-3.5 py-1.5 rounded-full text-[11px] font-bold">ແກ້ໄຂ</button>
+              <button type="button" onclick="promptDeleteAnnouncement('${escapeHtml(a.id)}')" class="tactile-btn px-3.5 py-1.5 rounded-full bg-rose-500/15 text-rose-400 text-[11px] font-bold">ລຶບ</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openAnnouncementModal(id = null) {
+      state.editingAnnouncementId = id;
+      const existing = id ? state.announcements.find(a => a.id === id) : null;
+      document.getElementById('ann-modal-title').textContent = existing ? 'ແກ້ໄຂປະກາດ' : 'ສ້າງປະກາດໃໝ່';
+      document.getElementById('ann-input-title').value = existing?.title || '';
+      document.getElementById('ann-input-message').value = existing?.message || '';
+      document.getElementById('ann-input-severity').value = existing?.severity || 'info';
+      document.getElementById('ann-input-active').checked = existing ? existing.active !== false : true;
+      openModal('modal-announcement');
+    }
+
+    async function saveAnnouncement() {
+      const title = document.getElementById('ann-input-title').value.trim();
+      const message = document.getElementById('ann-input-message').value.trim();
+      const severity = document.getElementById('ann-input-severity').value;
+      const active = document.getElementById('ann-input-active').checked;
+      if (title.length < 2 || message.length < 2) {
+        showToast('ກະລຸນາປ້ອນຫົວຂໍ້ ແລະ ຂໍ້ຄວາມປະກາດ', 'warning');
+        return;
+      }
+      const btn = document.getElementById('ann-save-btn');
+      btn.disabled = true;
+      try {
+        const now = Date.now();
+        if (state.editingAnnouncementId) {
+          const old = state.announcements.find(a => a.id === state.editingAnnouncementId);
+          const payload = { title, message, severity, active, updatedAt: now, updatedBy: state.currentUser.uid };
+          await updateDoc(refAnnouncement(state.editingAnnouncementId), payload);
+          await writeAuditLog({ action: 'announcement.update', targetType: 'announcement', targetId: state.editingAnnouncementId, oldValue: old, newValue: payload, reason: `ແກ້ໄຂປະກາດ: ${title}`, result: 'success' });
+          showToast('ແກ້ໄຂປະກາດສຳເລັດ', 'success');
+        } else {
+          const payload = {
+            title, message, severity, active,
+            createdAt: now, updatedAt: now,
+            createdBy: { uid: state.currentUser.uid, name: state.currentUser.displayName || 'ຜູ້ໃຊ້ Google', email: state.currentUser.email || '' }
+          };
+          const created = await addDoc(colAnnouncements(), payload);
+          await writeAuditLog({ action: 'announcement.create', targetType: 'announcement', targetId: created.id, oldValue: null, newValue: payload, reason: `ສ້າງປະກາດ: ${title}`, result: 'success' });
+          showToast('ສ້າງປະກາດສຳເລັດ', 'success');
+        }
+        closeModal();
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function toggleAnnouncementActive(id) {
+      const a = state.announcements.find(x => x.id === id);
+      if (!a) return;
+      const next = !(a.active !== false);
+      try {
+        await updateDoc(refAnnouncement(id), { active: next, updatedAt: Date.now() });
+        await writeAuditLog({ action: 'announcement.toggle', targetType: 'announcement', targetId: id, oldValue: { active: !next }, newValue: { active: next }, reason: next ? 'ເປີດປະກາດ' : 'ປິດປະກາດ', result: 'success' });
+        showToast(next ? 'ເປີດສະແດງປະກາດແລ້ວ' : 'ປິດສະແດງປະກາດແລ້ວ', 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    }
+
+    function promptDeleteAnnouncement(id) {
+      const a = state.announcements.find(x => x.id === id);
+      if (!a) return;
+      openActionConfirmModal({
+        title: 'ຢືນຢັນລຶບປະກາດ',
+        desc: `ຈະລຶບປະກາດ "${a.title}" ອອກຈາກ Firebase`,
+        defaultReason: 'ໝົດຄວາມຈຳເປັນໃນການປະກາດ',
+        submitLabel: 'ລຶບປະກາດ',
+        danger: true,
+        onSubmit: async (reason) => {
+          await deleteDoc(refAnnouncement(id));
+          await writeAuditLog({ action: 'announcement.delete', targetType: 'announcement', targetId: id, oldValue: a, newValue: null, reason, result: 'success' });
+          showToast('ລຶບປະກາດສຳເລັດ', 'success');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       11. PLAYER MANAGEMENT (account_controls/{uid})
+       ========================================================================== */
+    function getPlayerControlStatus(uid) {
+      const c = state.accountControls[uid];
+      if (!c) return 'active';
+      if (c.status === 'banned') return 'banned';
+      if (c.status === 'suspended') return 'suspended';
+      return 'active';
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'banned') return `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/35 text-rose-400 text-[10px] font-bold">ຖືກແບນ</span>`;
+      if (status === 'suspended') return `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-400 text-[10px] font-bold">ຖືກລະງັບ</span>`;
+      return `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">ປົກກະຕິ</span>`;
+    }
+
+    async function loadAllPlayerEmails() {
+      const btn = document.getElementById('btn-fetch-player-emails');
+      if (btn) { btn.disabled = true; btn.textContent = 'ກຳລັງໂຫຼດ...'; }
+      let loadedCount = 0;
+      let denied = false;
+      try {
+        // Fetch private profile emails carefully in small batches
+        for (const p of state.players.slice(0, 60)) {
+          if (state.playerEmails[p.uid]) continue;
+          try {
+            const snap = await getDoc(refPrivateProfile(p.uid));
+            if (snap.exists() && snap.data()?.email) {
+              state.playerEmails[p.uid] = snap.data().email;
+              loadedCount++;
+            }
+          } catch (err) {
+            if (err?.code === 'permission-denied') { denied = true; break; }
+          }
+        }
+        if (denied) {
+          showToast('ບໍ່ມີສິດອ່ານ users/{uid}/private/profile — ກະລຸນາອັບເດດ firestore.rules', 'warning');
+        } else {
+          showToast(`ໂຫຼດອີເມວສຳເລັດ ${loadedCount} ບັນຊີ`, 'success');
+        }
+        renderPlayersList();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'ໂຫຼດອີເມວເພີ່ມເຕີມ'; }
+      }
+    }
+
+    function renderPlayersList() {
+      const box = document.getElementById('players-list-container');
+      const sum = document.getElementById('players-count-summary');
+      if (!box) return;
+      if (!state.loaded.players) { box.innerHTML = loadingSkeletonRows(4); return; }
+
+      const q = (document.getElementById('player-search-input')?.value || '').trim().toLowerCase();
+      const filter = document.getElementById('player-status-filter')?.value || 'all';
+
+      const list = state.players.filter(p => {
+        const st = getPlayerControlStatus(p.uid);
+        if (filter === 'online' && !isPlayerOnline(p)) return false;
+        if (filter === 'active' && st !== 'active') return false;
+        if (filter === 'suspended' && st !== 'suspended') return false;
+        if (filter === 'banned' && st !== 'banned') return false;
+        if (!q) return true;
+        const email = (state.playerEmails[p.uid] || state.accountControls[p.uid]?.playerEmail || '').toLowerCase();
+        return String(p.name || '').toLowerCase().includes(q)
+          || String(p.uid || '').toLowerCase().includes(q)
+          || String(p.playerCode || '').toLowerCase().includes(q)
+          || email.includes(q);
+      }).sort((a, b) => {
+        const ao = isPlayerOnline(a) ? 1 : 0;
+        const bo = isPlayerOnline(b) ? 1 : 0;
+        if (ao !== bo) return bo - ao;
+        return Number(b.points || 0) - Number(a.points || 0);
+      });
+
+      if (sum) sum.textContent = `ສະແດງ ${list.length} ຈາກທັງໝົດ ${state.players.length} ບັນຊີ`;
+      if (!list.length) {
+        box.innerHTML = emptyStateHtml('ບໍ່ພົບຜູ້ຫຼິ້ນທີ່ຕົງກັບເງື່ອນໄຂ', 'ລອງຄົ້ນຫາດ້ວຍຊື່, UID ຫຼື ກົດ "ໂຫຼດອີເມວເພີ່ມເຕີມ"');
+        return;
+      }
+
+      box.innerHTML = list.map(p => {
+        const online = isPlayerOnline(p);
+        const st = getPlayerControlStatus(p.uid);
+        const email = state.playerEmails[p.uid] || state.accountControls[p.uid]?.playerEmail || '';
+        return `
+          <button type="button" onclick="openPlayerDetail('${escapeHtml(p.uid)}')" class="tactile-btn w-full text-left surface-card rounded-[1.5rem] p-3.5 sm:p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="relative w-11 h-11 rounded-full flex-shrink-0">
+                <div class="w-full h-full rounded-full overflow-hidden ring-1 ring-white/15">${renderAvatar(p.name, p.photoURL)}</div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full ring-2 ring-slate-950 ${online ? 'bg-emerald-400' : 'bg-slate-500'}"></span>
+              </div>
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold truncate">${escapeHtml(p.name || 'ບໍ່ໄດ້ລະບຸຊື່')}</span>
+                  ${getStatusBadgeHtml(st)}
+                </div>
+                <div class="text-[11px] opacity-65 truncate">${escapeHtml(p.province || 'ບໍ່ລະບຸແຂວງ')} • ${escapeHtml(p.playerCode || '-')} ${email ? '• ' + escapeHtml(email) : ''}</div>
+                <div class="font-mono text-[10px] opacity-45 truncate">UID: ${escapeHtml(p.uid)}</div>
+              </div>
+            </div>
+            <div class="text-right flex-shrink-0 font-num">
+              <div class="text-sm font-extrabold text-accent-400">${Number(p.points || 0)}</div>
+              <div class="text-[10px] opacity-55">ຊະນະ ${Number(p.wins || 0)}</div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    async function openPlayerDetail(uid, silentRefresh = false) {
+      state.activePlayerUid = uid;
+      const p = state.players.find(x => x.uid === uid) || { uid, name: 'ບໍ່ພົບຂໍ້ມູນໂປຣໄຟລ໌' };
+      const ctrl = state.accountControls[uid] || { status: 'active', reason: '', details: '', history: [] };
+      const status = getPlayerControlStatus(uid);
+      const body = document.getElementById('player-detail-body');
+
+      // Find devices from player's support_tickets
+      const playerTickets = state.tickets.filter(t => t.reporterUid === uid);
+      const deviceMap = {};
+      playerTickets.forEach(t => {
+        const d = t.diagnostics || {};
+        const key = t.deviceId || d.deviceId;
+        if (!key) return;
+        if (!deviceMap[key] || Number(t.createdAt || 0) > Number(deviceMap[key].seenAt || 0)) {
+          deviceMap[key] = {
+            deviceId: key,
+            os: d.androidVersion || d.platform || 'ບໍ່ລະບຸ',
+            tier: d.deviceTier || 'ບໍ່ລະບຸ',
+            viewport: d.viewport || '',
+            appVersion: d.appVersion || t.appVersion || '',
+            seenAt: t.createdAt
+          };
+        }
+      });
+      const devices = Object.values(deviceMap);
+
+      const email = state.playerEmails[uid] || ctrl.playerEmail || '';
+      const history = Array.isArray(ctrl.history) ? [...ctrl.history].sort((a, b) => Number(b.at || 0) - Number(a.at || 0)) : [];
+
+      body.innerHTML = `
+        <div class="surface-elevated rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-white/15">${renderAvatar(p.name, p.photoURL, 'text-base')}</div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-base font-extrabold">${escapeHtml(p.name || 'ບໍ່ໄດ້ລະບຸຊື່')}</span>
+              ${getStatusBadgeHtml(status)}
+              <span class="text-[11px] font-bold ${isPlayerOnline(p) ? 'text-emerald-400' : 'opacity-50'}">${isPlayerOnline(p) ? 'ອອນລາຍ' : 'ອອຟໄລນ໌'}</span>
+            </div>
+            <div class="text-xs opacity-70">${escapeHtml(p.province || 'ບໍ່ລະບຸແຂວງ')} • ອາຍຸ ${escapeHtml(p.age ?? '-')} • ລະຫັດ ${escapeHtml(p.playerCode || '-')}</div>
+            <div class="text-xs opacity-75">ອີເມວ: <span id="pd-email-slot" class="font-mono">${email ? escapeHtml(email) : 'ກຳລັງກວດສອບ...'}</span></div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="font-mono opacity-60 break-all">UID: ${escapeHtml(uid)}</span>
+              <button type="button" onclick="copyText('${escapeHtml(uid)}','UID')" class="tactile-btn text-accent-400 font-bold flex-shrink-0">ຄັດລອກ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center font-num">
+          <div class="surface-elevated rounded-2xl p-2.5"><div class="text-[10px] opacity-60">ຄະແນນ</div><div class="font-extrabold text-accent-400">${Number(p.points || 0)}</div></div>
+          <div class="surface-elevated rounded-2xl p-2.5"><div class="text-[10px] opacity-60">ຊະນະ</div><div class="font-extrabold text-emerald-400">${Number(p.wins || 0)}</div></div>
+          <div class="surface-elevated rounded-2xl p-2.5"><div class="text-[10px] opacity-60">ແພ້</div><div class="font-extrabold text-rose-400">${Number(p.losses || 0)}</div></div>
+          <div class="surface-elevated rounded-2xl p-2.5"><div class="text-[10px] opacity-60">ສະເໝີ</div><div class="font-extrabold text-amber-400">${Number(p.draws || 0)}</div></div>
+        </div>
+
+        ${ctrl.reason ? `<div class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs"><span class="font-bold text-amber-400">ເຫດຜົນລ່າສຸດ:</span> ${escapeHtml(ctrl.reason)}</div>` : ''}
+
+        <!-- Moderation Action Buttons -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ຄຳສັ່ງຄວບຄຸມບັນຊີ (account_controls/${escapeHtml(uid)})</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${status !== 'suspended'
+              ? `<button type="button" onclick="promptAccountAction('${escapeHtml(uid)}','suspend')" class="tactile-btn py-2.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">ລະງັບບັນຊີ</button>`
+              : `<button type="button" onclick="promptAccountAction('${escapeHtml(uid)}','unsuspend')" class="tactile-btn py-2.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">ຍົກເລີກການລະງັບ</button>`}
+            ${status !== 'banned'
+              ? `<button type="button" onclick="promptAccountAction('${escapeHtml(uid)}','ban')" class="tactile-btn py-2.5 rounded-full bg-rose-600 text-white text-xs font-bold">ແບນບັນຊີ</button>`
+              : `<button type="button" onclick="promptAccountAction('${escapeHtml(uid)}','unban')" class="tactile-btn py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold">ປົດແບນ</button>`}
+            ${ctrl.previousStatus && ctrl.previousStatus !== status
+              ? `<button type="button" onclick="promptAccountAction('${escapeHtml(uid)}','restore')" class="tactile-btn col-span-2 py-2.5 rounded-full surface-elevated text-tealx-400 text-xs font-bold">ກູ້ຄືນສະຖານະກ່ອນໜ້າ (${escapeHtml(ctrl.previousStatus)})</button>`
+              : ''}
+          </div>
+        </div>
+
+        <!-- Connected Devices -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ອຸປະກອນທີ່ກວດພົບ (ຈາກລາຍງານບັນຫາ)</div>
+          ${devices.length ? devices.map(d => `
+            <div class="surface-elevated rounded-2xl p-3 text-xs space-y-0.5">
+              <div class="font-mono font-bold text-tealx-400">Device ID: ${escapeHtml(d.deviceId)}</div>
+              <div class="opacity-75">ລະບົບ: ${escapeHtml(d.os)} • ລະດັບເຄື່ອງ: ${escapeHtml(d.tier)} • ເວີຊັນເກມ: ${escapeHtml(d.appVersion)}</div>
+              <div class="text-[10px] opacity-55">ຈໍ: ${escapeHtml(d.viewport)} • ພົບຫຼ້າສຸດ: ${formatDateTime(d.seenAt)}</div>
+            </div>`).join('')
+            : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ຍັງບໍ່ພົບຂໍ້ມູນອຸປະກອນ (ຜູ້ຫຼິ້ນຍັງບໍ່ເຄີຍສົ່ງ Diagnostics)</div>`}
+        </div>
+
+        <!-- Account Moderation History -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ປະຫວັດການຄວບຄຸມບັນຊີ</div>
+          ${history.length ? history.map(h => `
+            <div class="surface-elevated rounded-2xl p-3 text-xs space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold">${escapeHtml(ACTION_LABELS['account.' + h.action] || h.action)} (${escapeHtml(h.from)} → ${escapeHtml(h.to)})</span>
+                <span class="text-[10px] opacity-55">${formatDateTime(h.at)}</span>
+              </div>
+              <div class="opacity-75">ເຫດຜົນ: ${escapeHtml(h.reason || '-')}</div>
+              <div class="text-[10px] opacity-50">ໂດຍ: ${escapeHtml(h.byName || h.byEmail || h.byUid)}</div>
+            </div>`).join('')
+            : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ຍັງບໍ່ມີປະຫວັດການລະງັບ ຫຼື ແບນ</div>`}
+        </div>`;
+
+      if (!silentRefresh) openModal('modal-player-detail');
+
+      // Lazy load private email
+      if (!email && state.db) {
+        try {
+          const snap = await getDoc(refPrivateProfile(uid));
+          const found = snap.exists() ? (snap.data()?.email || '') : '';
+          if (found) state.playerEmails[uid] = found;
+          const slot = document.getElementById('pd-email-slot');
+          if (slot) slot.textContent = found || 'ບໍ່ພົບຂໍ້ມູນອີເມວ';
+        } catch {
+          const slot = document.getElementById('pd-email-slot');
+          if (slot) slot.textContent = 'ບໍ່ມີສິດອ່ານຂໍ້ມູນສ່ວນຕົວ';
+        }
+      }
+    }
+
+    function promptAccountAction(uid, action) {
+      const p = state.players.find(x => x.uid === uid) || { uid, name: uid };
+      const current = state.accountControls[uid] || { status: 'active' };
+      const prevStatus = current.status || 'active';
+      const targetMap = {
+        suspend: { next: 'suspended', title: 'ລະງັບບັນຊີຜູ້ຫຼິ້ນ', danger: true, label: 'ຢືນຢັນລະງັບ', def: 'ລະງັບຊົ່ວຄາວເນື່ອງຈາກລະເມີດກົດການຫຼິ້ນ' },
+        unsuspend: { next: 'active', title: 'ຍົກເລີກການລະງັບບັນຊີ', danger: false, label: 'ຍົກເລີກການລະງັບ', def: 'ພົ້ນໄລຍະເວລາການລະງັບແລ້ວ' },
+        ban: { next: 'banned', title: 'ແບນບັນຊີຜູ້ຫຼິ້ນຖາວອນ', danger: true, label: 'ຢືນຢັນແບນ', def: 'ກວດພົບພຶດຕິກຳໂກງ ຫຼື ລະເມີດຮ້າຍແຮງ' },
+        unban: { next: 'active', title: 'ປົດແບນບັນຊີຜູ້ຫຼິ້ນ', danger: false, label: 'ຢືນຢັນປົດແບນ', def: 'ຜ່ານການກວດສອບຄືນແລ້ວ' },
+        restore: { next: current.previousStatus || 'active', title: 'ກູ້ຄືນສະຖານະບັນຊີກ່ອນໜ້າ', danger: false, label: 'ກູ້ຄືນສະຖານະ', def: 'ກູ້ຄືນສະຖານະກ່ອນໜ້າຈາກການດຳເນີນການທີ່ຜິດພາດ' }
+      };
+      const meta = targetMap[action];
+      if (!meta) return;
+
+      openActionConfirmModal({
+        title: `${meta.title}: ${p.name || uid}`,
+        desc: `ຈະອັບເດດເອກະສານ account_controls/${uid} ເຊິ່ງແອັບເກມອ່ານແບບສົດ`,
+        previewHtml: `<div>ສະຖານະເດີມ: <b>${escapeHtml(prevStatus)}</b> → ສະຖານະໃໝ່: <b>${escapeHtml(meta.next)}</b></div>`,
+        defaultReason: meta.def,
+        submitLabel: meta.label,
+        danger: meta.danger,
+        onSubmit: async (reason) => {
+          const ref = refAccountControl(uid);
+          const beforeSnap = await getDoc(ref);
+          const oldData = beforeSnap.exists() ? beforeSnap.data() : { status: 'active', history: [] };
+          const nextHistory = Array.isArray(oldData.history) ? [...oldData.history] : [];
+          nextHistory.push({
+            action,
+            from: oldData.status || 'active',
+            to: meta.next,
+            reason,
+            at: Date.now(),
+            byUid: state.currentUser.uid,
+            byName: state.currentUser.displayName || 'ຜູ້ໃຊ້ Google',
+            byEmail: state.currentUser.email || ''
+          });
+          if (nextHistory.length > 30) nextHistory.splice(0, nextHistory.length - 30);
+
+          const payload = {
+            uid,
+            playerName: p.name || oldData.playerName || '',
+            playerEmail: state.playerEmails[uid] || oldData.playerEmail || '',
+            status: meta.next,
+            previousStatus: oldData.status || 'active',
+            reason: meta.next === 'active' ? '' : reason,
+            details: meta.next === 'active' ? `ປົດລັອກໂດຍ ${state.currentUser.displayName || 'Admin'}: ${reason}` : `ດຳເນີນການໂດຍ ${state.currentUser.displayName || 'Admin'}`,
+            history: nextHistory,
+            updatedAt: Date.now(),
+            updatedBy: { uid: state.currentUser.uid, name: state.currentUser.displayName || '', email: state.currentUser.email || '' }
+          };
+
+          await setDoc(ref, payload, { merge: true });
+          const check = await getDoc(ref);
+          if (!check.exists() || check.data()?.status !== meta.next) {
+            throw new Error('ຢືນຢັນຄ່າໃນ Firebase ບໍ່ກົງກັນ');
+          }
+          await writeAuditLog({
+            action: `account.${action}`,
+            targetType: 'account',
+            targetId: uid,
+            oldValue: { status: oldData.status || 'active', reason: oldData.reason || '' },
+            newValue: { status: meta.next, reason },
+            reason,
+            result: 'success'
+          });
+          showToast('ອັບເດດສະຖານະບັນຊີສຳເລັດ', 'success');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       12. SUPPORT TICKETS (support_tickets)
+       ========================================================================== */
+    function setTicketFilter(f) {
+      state.ticketFilter = f;
+      document.querySelectorAll('.tf-btn').forEach(b => {
+        const active = b.dataset.tf === f;
+        b.className = `tf-btn tactile-btn px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap ${active ? 'bg-accent-600 text-white' : 'surface-elevated'}`;
+      });
+      renderTicketsList();
+    }
+
+    function renderTicketsList() {
+      const box = document.getElementById('tickets-list-container');
+      if (!box) return;
+      if (!state.loaded.tickets) { box.innerHTML = loadingSkeletonRows(3); return; }
+
+      const q = (document.getElementById('ticket-search-input')?.value || '').trim().toLowerCase();
+      const filtered = state.tickets.filter(t => {
+        const st = t.status || 'open';
+        if (state.ticketFilter !== 'all' && st !== state.ticketFilter) return false;
+        if (!q) return true;
+        return [t.id, t.subject, t.description, t.reporterName, t.reporterUid, t.deviceId, t.category]
+          .some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = emptyStateHtml('ບໍ່ພົບລາຍງານບັນຫາ', 'ລາຍງານໃໝ່ຈາກແອັບເກມຈະປາກົດທີ່ນີ້ທັນທີ');
+        return;
+      }
+
+      box.innerHTML = filtered.map(t => {
+        const st = t.status || 'open';
+        const sm = TICKET_STATUS_META[st] || TICKET_STATUS_META.open;
+        const catLbl = TICKET_CATEGORY_LABELS[t.category] || t.category || 'ທົ່ວໄປ';
+        const errCnt = Array.isArray(t.errorLogs) ? t.errorLogs.length : 0;
+        const repCnt = Array.isArray(t.replies) ? t.replies.length : 0;
+        return `
+          <button type="button" onclick="openTicketDetail('${escapeHtml(t.id)}')" class="tactile-btn w-full text-left surface-card rounded-[1.5rem] p-4 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-[11px] font-bold text-accent-400">${escapeHtml(t.id)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-500/15 text-[10px] font-bold">${escapeHtml(catLbl)}</span>
+                  ${errCnt ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-[10px] font-bold">Error ${errCnt}</span>` : ''}
+                  ${repCnt ? `<span class="px-2 py-0.5 rounded-full bg-tealx-500/15 text-tealx-400 text-[10px] font-bold">ຕອບແລ້ວ ${repCnt}</span>` : ''}
+                </div>
+                <div class="text-sm font-bold mt-1 truncate">${escapeHtml(t.subject || 'ບໍ່ມີຫົວຂໍ້')}</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold flex-shrink-0 ${sm.cls}">${sm.label}</span>
+            </div>
+            <div class="text-xs opacity-70 line-clamp-2">${escapeHtml(t.description || '')}</div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] opacity-55">
+              <span>ຜູ້ລາຍງານ: ${escapeHtml(t.reporterName || 'ບໍ່ລະບຸຊື່')}</span>
+              <span>Device: ${escapeHtml(t.deviceId || '-')}</span>
+              <span>${formatDateTime(t.createdAt)}</span>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function openTicketDetail(ticketId, silentRefresh = false) {
+      state.activeTicketId = ticketId;
+      const t = state.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      const st = t.status || 'open';
+      const sm = TICKET_STATUS_META[st] || TICKET_STATUS_META.open;
+      const d = t.diagnostics || {};
+      const logs = Array.isArray(t.errorLogs) ? t.errorLogs : [];
+      const replies = Array.isArray(t.replies) ? t.replies : [];
+      const hist = Array.isArray(t.statusHistory) ? [...t.statusHistory].sort((a, b) => Number(b.at || 0) - Number(a.at || 0)) : [];
+
+      const body = document.getElementById('ticket-detail-body');
+      body.innerHTML = `
+        <div class="surface-elevated rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-mono text-xs font-bold text-accent-400">${escapeHtml(t.id)}</span>
+            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${sm.cls}">${sm.label}</span>
+          </div>
+          <div class="text-base font-extrabold">${escapeHtml(t.subject || 'ບໍ່ມີຫົວຂໍ້')}</div>
+          <p class="text-xs opacity-80 leading-relaxed whitespace-pre-wrap">${escapeHtml(t.description || '')}</p>
+          <div class="pt-1 flex flex-wrap gap-2 text-[11px] opacity-70">
+            <span>ໝວດ: <b>${escapeHtml(TICKET_CATEGORY_LABELS[t.category] || t.category || '-')}</b></span>
+            <span>•</span>
+            <span>ສົ່ງເມື່ອ: ${formatDateTime(t.createdAt)}</span>
+            ${t.hasScreenshot ? '<span>•</span><span class="text-amber-400 font-bold">ຜູ້ໃຊ້ແຈ້ງວ່າມີພາບໜ້າຈໍແນບ (ແອັບເກມຍັງບໍ່ໄດ້ອັບໂຫຼດໄຟລ໌ຮູບຂຶ້ນ Storage)</span>' : ''}
+          </div>
+        </div>
+
+        <!-- Reporter Info -->
+        <div class="surface-elevated rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 space-y-0.5">
+            <div class="font-bold">ຜູ້ລາຍງານ: ${escapeHtml(t.reporterName || 'ບໍ່ລະບຸຊື່')}</div>
+            <div class="font-mono text-[10px] opacity-65 break-all">UID: ${escapeHtml(t.reporterUid || 'ບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ')}</div>
+          </div>
+          ${t.reporterUid && t.reporterUid !== 'anonymous'
+            ? `<button type="button" onclick="openPlayerDetail('${escapeHtml(t.reporterUid)}')" class="tactile-btn surface-card px-3.5 py-2 rounded-full text-[11px] font-bold text-accent-400 flex-shrink-0">ເປີດບັນຊີຜູ້ຫຼິ້ນ</button>`
+            : ''}
+        </div>
+
+        <!-- Device Diagnostics Grid -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ຂໍ້ມູນອຸປະກອນ &amp; Diagnostics</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div class="surface-elevated rounded-xl p-2.5"><div class="text-[10px] opacity-55">Device ID</div><div class="font-mono font-bold text-[11px] break-all">${escapeHtml(t.deviceId || d.deviceId || '-')}</div></div>
+            <div class="surface-elevated rounded-xl p-2.5"><div class="text-[10px] opacity-55">ຮຸ່ນ / ລະດັບເຄື່ອງ</div><div class="font-bold">${escapeHtml(d.deviceTier || '-')}</div></div>
+            <div class="surface-elevated rounded-xl p-2.5"><div class="text-[10px] opacity-55">ລະບົບປະຕິບັດການ</div><div class="font-bold">${escapeHtml(d.androidVersion || d.platform || '-')}</div></div>
+            <div class="surface-elevated rounded-xl p-2.5"><div class="text-[10px] opacity-55">ເວີຊັນເກມ</div><div class="font-mono font-bold">${escapeHtml(t.appVersion || d.appVersion || '-')}</div></div>
+            <div class="surface-elevated rounded-xl p-2.5"><div class="text-[10px] opacity-55">ໜ້າຈໍ / Hz</div><div class="font-mono font-bold">${escapeHtml(d.viewport || '-')} (${escapeHtml(d.measuredHz || '-')}Hz)</div></div>
+            <div class="surface-elevated rounded-xl p-2.5"><div class="text-[10px] opacity-55">CPU / RAM</div><div class="font-mono font-bold">${escapeHtml(d.cores || '-')} Core / ${escapeHtml(d.memoryGB || '-')} GB</div></div>
+          </div>
+        </div>
+
+        <!-- Error Logs -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ບັນທຶກ Error Logs (${logs.length} ລາຍການ)</div>
+          ${logs.length ? `<div class="surface-elevated rounded-2xl p-3 space-y-2 max-h-40 overflow-y-auto font-mono text-[11px]">
+            ${logs.map(e => `
+              <div class="border-b border-white/10 pb-1.5 last:border-b-0 last:pb-0">
+                <div class="text-rose-400 font-bold">[${escapeHtml(e.type || 'error')}] ${formatDateTime(e.at)}</div>
+                <div class="break-words opacity-90">${escapeHtml(e.message || '')}</div>
+                ${e.source ? `<div class="opacity-50 text-[10px] truncate">${escapeHtml(e.source)}</div>` : ''}
+              </div>`).join('')}
+          </div>` : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ບໍ່ມີ Error Log ແນບມາໃນລາຍງານນີ້</div>`}
+        </div>
+
+        <!-- Status Change -->
+        <div class="surface-elevated rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-bold">ປ່ຽນສະຖານະລາຍງານ</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="tk-next-status" class="surface-card rounded-full px-4 py-2 text-xs font-bold focus:outline-none">
+              <option value="open" ${st === 'open' ? 'selected' : ''}>ເປີດຢູ່</option>
+              <option value="in_progress" ${st === 'in_progress' ? 'selected' : ''}>ກຳລັງດຳເນີນການ</option>
+              <option value="resolved" ${st === 'resolved' ? 'selected' : ''}>ແກ້ໄຂແລ້ວ</option>
+              <option value="closed" ${st === 'closed' ? 'selected' : ''}>ປິດແລ້ວ</option>
+            </select>
+            <input id="tk-status-reason" type="text" maxlength="200" placeholder="ໝາຍເຫດການປ່ຽນສະຖານະ..." class="flex-1 surface-card rounded-full px-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-accent-500" />
+            <button type="button" onclick="saveTicketStatus('${escapeHtml(t.id)}')" class="tactile-btn rounded-full px-4 py-2 bg-accent-600 text-white text-xs font-bold flex-shrink-0">ອັບເດດ</button>
+          </div>
+        </div>
+
+        <!-- Replies -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ການຕອບກັບຜູ້ລາຍງານ (${replies.length})</div>
+          <div class="space-y-2">
+            ${replies.length ? replies.map(r => `
+              <div class="surface-elevated rounded-2xl p-3 text-xs space-y-1 border-l-2 border-tealx-400">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-tealx-400">${escapeHtml(r.byName || r.byEmail || 'Admin')}</span>
+                  <span class="text-[10px] opacity-55">${formatDateTime(r.createdAt)}</span>
+                </div>
+                <p class="whitespace-pre-wrap opacity-90">${escapeHtml(r.text || '')}</p>
+              </div>`).join('')
+              : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ຍັງບໍ່ມີການຕອບກັບ</div>`}
+          </div>
+          <div class="flex gap-2 pt-1">
+            <textarea id="tk-reply-input" rows="2" maxlength="500" placeholder="ຂຽນຄຳຕອບກັບເຖິງຜູ້ລາຍງານ..." class="flex-1 surface-elevated rounded-2xl p-3 text-xs focus:outline-none focus:ring-2 focus:ring-tealx-500"></textarea>
+            <button type="button" onclick="sendTicketReply('${escapeHtml(t.id)}')" class="tactile-btn rounded-2xl px-4 bg-tealx-600 text-white text-xs font-bold self-stretch flex-shrink-0">ສົ່ງຄຳຕອບ</button>
+          </div>
+        </div>
+
+        <!-- Ticket Edit History -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ປະຫວັດການແກ້ໄຂລາຍງານ</div>
+          ${hist.length ? hist.map(h => `
+            <div class="surface-elevated rounded-2xl p-2.5 text-[11px] flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-bold">${escapeHtml(TICKET_STATUS_META[h.from]?.label || h.from)} → ${escapeHtml(TICKET_STATUS_META[h.to]?.label || h.to)}</span>
+                <div class="opacity-70">${escapeHtml(h.reason || '-')} • ໂດຍ ${escapeHtml(h.byName || h.byUid)}</div>
+              </div>
+              <span class="text-[10px] opacity-50 flex-shrink-0">${formatDateTime(h.at)}</span>
+            </div>`).join('')
+            : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ຍັງບໍ່ມີປະຫວັດການປ່ຽນສະຖານະ</div>`}
+        </div>`;
+
+      if (!silentRefresh) openModal('modal-ticket-detail');
+    }
+
+    async function saveTicketStatus(ticketId) {
+      const t = state.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      const nextStatus = document.getElementById('tk-next-status').value;
+      const reason = document.getElementById('tk-status-reason').value.trim() || `ປ່ຽນສະຖານະເປັນ ${TICKET_STATUS_META[nextStatus]?.label || nextStatus}`;
+      const oldStatus = t.status || 'open';
+      if (oldStatus === nextStatus) { showToast('ສະຖານະບໍ່ໄດ້ປ່ຽນແປງ', 'info'); return; }
+      try {
+        const ref = refTicket(ticketId);
+        const snap = await getDoc(ref);
+        const oldData = snap.exists() ? snap.data() : t;
+        const nextHist = Array.isArray(oldData.statusHistory) ? [...oldData.statusHistory] : [];
+        nextHist.push({
+          from: oldStatus, to: nextStatus, reason, at: Date.now(),
+          byUid: state.currentUser.uid, byName: state.currentUser.displayName || 'Admin'
+        });
+        await updateDoc(ref, { status: nextStatus, statusHistory: nextHist, updatedAt: Date.now() });
+        await writeAuditLog({
+          action: 'ticket.status', targetType: 'ticket', targetId: ticketId,
+          oldValue: { status: oldStatus }, newValue: { status: nextStatus },
+          reason, result: 'success'
+        });
+        showToast('ອັບເດດສະຖານະລາຍງານສຳເລັດ', 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    }
+
+    async function sendTicketReply(ticketId) {
+      const input = document.getElementById('tk-reply-input');
+      const text = (input?.value || '').trim();
+      if (text.length < 2) { showToast('ກະລຸນາປ້ອນຂໍ້ຄວາມຕອບກັບ', 'warning'); return; }
+      try {
+        const ref = refTicket(ticketId);
+        const snap = await getDoc(ref);
+        const oldData = snap.exists() ? snap.data() : {};
+        const nextReplies = Array.isArray(oldData.replies) ? [...oldData.replies] : [];
+        const replyObj = {
+          id: `RP-${Date.now()}`,
+          text,
+          byUid: state.currentUser.uid,
+          byName: state.currentUser.displayName || 'Admin',
+          byEmail: state.currentUser.email || '',
+          createdAt: Date.now()
+        };
+        nextReplies.push(replyObj);
+        await updateDoc(ref, { replies: nextReplies, updatedAt: Date.now() });
+        await writeAuditLog({
+          action: 'ticket.reply', targetType: 'ticket', targetId: ticketId,
+          oldValue: null, newValue: { replyText: text },
+          reason: `ຕອບກັບລາຍງານ ${ticketId}`, result: 'success'
+        });
+        if (input) input.value = '';
+        showToast('ສົ່ງຄຳຕອບກັບສຳເລັດ', 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    }
+
+    /* ==========================================================================
+       13. ADMIN USERS DIRECTORY (admin_users/{uid})
+       ========================================================================== */
+    function renderAdminsList() {
+      const box = document.getElementById('admins-list-container');
+      if (!box) return;
+      if (!state.loaded.admins) { box.innerHTML = loadingSkeletonRows(4); return; }
+
+      const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+      const filtered = state.adminUsers.filter(u => {
+        if (!q) return true;
+        return [u.displayName, u.email, u.uid].some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = emptyStateHtml('ບໍ່ພົບບັນຊີຜູ້ໃຊ້ແອດມິນ');
+        return;
+      }
+
+      box.innerHTML = filtered.map(u => {
+        const isMe = u.uid === state.currentUser?.uid;
+        return `
+          <button type="button" onclick="openAdminDetail('${escapeHtml(u.uid)}')" class="tactile-btn text-left surface-card rounded-[1.6rem] p-4 space-y-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-white/15">${renderAvatar(u.displayName, u.photoURL)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold truncate">${escapeHtml(u.displayName || 'ຜູ້ໃຊ້ Google')}</span>
+                  ${isMe ? `<span class="px-2 py-0.5 rounded-full bg-tealx-500/15 text-tealx-400 text-[10px] font-bold">ບັນຊີນີ້</span>` : ''}
+                </div>
+                <div class="text-xs opacity-65 truncate">${escapeHtml(u.email || '-')}</div>
+              </div>
+            </div>
+            <div class="font-mono text-[10px] opacity-55 break-all">UID: ${escapeHtml(u.uid)}</div>
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div class="surface-elevated rounded-xl p-2"><div class="opacity-55 text-[10px]">ເຂົ້າໃຊ້ທຳອິດ</div><div class="font-bold truncate">${formatDateTime(u.firstLoginAt).split(' ')[0]}</div></div>
+              <div class="surface-elevated rounded-xl p-2"><div class="opacity-55 text-[10px]">ຫຼ້າສຸດ</div><div class="font-bold truncate">${formatDateTime(u.lastLoginAt).split(' ')[0]}</div></div>
+              <div class="surface-elevated rounded-xl p-2"><div class="opacity-55 text-[10px]">ຈຳນວນຄັ້ງ</div><div class="font-num font-extrabold text-accent-400">${Number(u.loginCount || 1)}</div></div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function openAdminDetail(uid) {
+      const u = state.adminUsers.find(x => x.uid === uid);
+      if (!u) return;
+      const devices = Array.isArray(u.devices) ? u.devices : (u.lastDevice ? [u.lastDevice] : []);
+      const actions = state.auditLogs.filter(l => l.actorUid === uid).slice(0, 30);
+
+      document.getElementById('admin-detail-body').innerHTML = `
+        <div class="surface-elevated rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-white/15">${renderAvatar(u.displayName, u.photoURL, 'text-base')}</div>
+          <div class="min-w-0 space-y-0.5">
+            <div class="text-base font-extrabold truncate">${escapeHtml(u.displayName || 'ຜູ້ໃຊ້ Google')}</div>
+            <div class="text-xs opacity-70 truncate">${escapeHtml(u.email || '-')}</div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] opacity-60 break-all">${escapeHtml(u.uid)}</span>
+              <button type="button" onclick="copyText('${escapeHtml(u.uid)}','UID')" class="tactile-btn text-[10px] text-accent-400 font-bold flex-shrink-0">ຄັດລອກ</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="surface-elevated rounded-2xl p-3"><div class="text-[10px] opacity-60">ຄັ້ງທຳອິດ</div><div class="font-bold mt-0.5">${formatDateTime(u.firstLoginAt)}</div></div>
+          <div class="surface-elevated rounded-2xl p-3"><div class="text-[10px] opacity-60">ຄັ້ງຫຼ້າສຸດ</div><div class="font-bold mt-0.5">${formatDateTime(u.lastLoginAt)}</div></div>
+          <div class="surface-elevated rounded-2xl p-3"><div class="text-[10px] opacity-60">ເຂົ້າໃຊ້ທັງໝົດ</div><div class="font-num font-extrabold text-accent-400 text-base mt-0.5">${Number(u.loginCount || 1)} ຄັ້ງ</div></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ອຸປະກອນທີ່ເຄີຍໃຊ້ (${devices.length})</div>
+          ${devices.length ? devices.map(d => `
+            <div class="surface-elevated rounded-2xl p-3 text-xs">
+              <div class="font-bold">${escapeHtml(d.model || '-')} • ${escapeHtml(d.os || '-')}</div>
+              <div class="opacity-65 text-[11px]">${escapeHtml(d.browser || '')} • ${escapeHtml(d.viewport || '')} • ${formatDateTime(d.seenAt)}</div>
+            </div>`).join('') : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ຍັງບໍ່ມີຂໍ້ມູນອຸປະກອນ</div>`}
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold opacity-75">ປະຫວັດຄຳສັ່ງທີ່ເຄີຍດຳເນີນການ (${actions.length})</div>
+          ${actions.length ? `<div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+            ${actions.map(l => `
+              <div class="surface-elevated rounded-2xl p-3 text-xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold truncate">${escapeHtml(ACTION_LABELS[l.action] || l.action)}</div>
+                  <div class="opacity-65 text-[10px] truncate">${escapeHtml(l.reason || '-')} • ${formatDateTime(l.timestamp)}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${l.result === 'success' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${l.result === 'success' ? 'ສຳເລັດ' : 'ລົ້ມເຫຼວ'}</span>
+              </div>`).join('')}
+          </div>` : `<div class="surface-elevated rounded-2xl p-3 text-xs opacity-60">ຍັງບໍ່ມີປະຫວັດຄຳສັ່ງ</div>`}
+        </div>`;
+      openModal('modal-admin-detail');
+    }
+
+    /* ==========================================================================
+       14. AUDIT LOG VIEW (READ-ONLY, IMMUTABLE)
+       ========================================================================== */
+    function renderAuditList() {
+      const box = document.getElementById('audit-list-container');
+      if (!box) return;
+      if (!state.loaded.audit) { box.innerHTML = loadingSkeletonRows(4); return; }
+
+      const q = (document.getElementById('audit-search-input')?.value || '').trim().toLowerCase();
+      const rf = document.getElementById('audit-result-filter')?.value || 'all';
+      const filtered = state.auditLogs.filter(l => {
+        if (rf !== 'all' && l.result !== rf) return false;
+        if (!q) return true;
+        return [l.actorName, l.actorEmail, l.actorUid, l.action, ACTION_LABELS[l.action], l.targetId, l.reason]
+          .some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = emptyStateHtml('ບໍ່ພົບບັນທຶກການກວດສອບ');
+        return;
+      }
+
+      box.innerHTML = filtered.slice(0, 150).map(l => `
+        <details class="surface-card rounded-[1.5rem] p-4 group">
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold">${escapeHtml(ACTION_LABELS[l.action] || l.action)}</span>
+                <span class="font-mono text-[10px] opacity-50">${escapeHtml(l.action)}</span>
+              </div>
+              <div class="text-xs opacity-70 truncate">${escapeHtml(l.actorName || '-')} (${escapeHtml(l.actorEmail || '-')})</div>
+              <div class="text-[11px] opacity-60 truncate">ເຫດຜົນ: ${escapeHtml(l.reason || '-')} • ${formatDateTime(l.timestamp)}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${l.result === 'success' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${l.result === 'success' ? 'ສຳເລັດ' : 'ລົ້ມເຫຼວ'}</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-white/10 space-y-2 text-[11px]">
+            <div class="font-mono opacity-65 break-all">UID: ${escapeHtml(l.actorUid || '-')} • ເປົ້າໝາຍ: ${escapeHtml(l.targetType || '-')}/${escapeHtml(l.targetId || '-')}</div>
+            ${l.errorMessage ? `<div class="text-rose-400 font-bold">ຂໍ້ຜິດພາດ: ${escapeHtml(l.errorMessage)}</div>` : ''}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div class="surface-elevated rounded-xl p-2.5">
+                <div class="font-bold opacity-60 mb-1">ຄ່າເດີມ</div>
+                <pre class="font-mono text-[10px] whitespace-pre-wrap break-all max-h-40 overflow-y-auto opacity-85">${escapeHtml(prettyJson(l.oldValue))}</pre>
+              </div>
+              <div class="surface-elevated rounded-xl p-2.5">
+                <div class="font-bold opacity-60 mb-1">ຄ່າໃໝ່</div>
+                <pre class="font-mono text-[10px] whitespace-pre-wrap break-all max-h-40 overflow-y-auto text-tealx-400">${escapeHtml(prettyJson(l.newValue))}</pre>
+              </div>
+            </div>
+          </div>
+        </details>`).join('');
+    }
+
+    function prettyJson(raw) {
+      if (!raw || raw === 'null') return '—';
+      try { return JSON.stringify(typeof raw === 'string' ? JSON.parse(raw) : raw, null, 2); }
+      catch { return String(raw); }
+    }
+
+    /* ==========================================================================
+       15. SETTINGS DIAGNOSTIC
+       ========================================================================== */
+    async function runConnectionDiagnostic() {
+      const slot = document.getElementById('settings-diag-result');
+      if (slot) slot.textContent = 'ກຳລັງທົດສອບ...';
+      const t0 = performance.now();
+      try {
+        await getDoc(refConfig());
+        const ms = Math.round(performance.now() - t0);
+        if (slot) {
+          slot.textContent = `ເຊື່ອມຕໍ່ສຳເລັດ (${ms} ms)`;
+          slot.className = 'font-bold text-emerald-400';
+        }
+        showToast(`ທົດສອບ Firebase ສຳເລັດ (${ms} ms)`, 'success');
+      } catch (err) {
+        if (slot) {
+          slot.textContent = formatFirebaseError(err);
+          slot.className = 'font-bold text-rose-400';
+        }
+        showToast(formatFirebaseError(err), 'error');
+      }
+    }
+
+    /* ==========================================================================
+       16. GLOBAL EXPORTS & INITIALIZATION
+       ========================================================================== */
+    Object.assign(window, {
+      state,
+      switchTab,
+      toggleTheme,
+      togglePerfMode,
+      handleGoogleSignIn,
+      confirmLogout,
+      manualRefreshAll,
+      dismissErrorStrip,
+      closeModal,
+      copyText,
+      promptControlToggle,
+      promptMaintenanceToggle,
+      promptServiceToggle,
+      promptEmergencyStop,
+      saveMaintenanceDetails,
+      openRollbackModal,
+      promptRollbackTo,
+      openAnnouncementModal,
+      saveAnnouncement,
+      toggleAnnouncementActive,
+      promptDeleteAnnouncement,
+      loadAllPlayerEmails,
+      renderPlayersList,
+      openPlayerDetail,
+      promptAccountAction,
+      setTicketFilter,
+      renderTicketsList,
+      openTicketDetail,
+      saveTicketStatus,
+      sendTicketReply,
+      renderAdminsList,
+      openAdminDetail,
+      renderAuditList,
+      runConnectionDiagnostic
+    });
+
+    // Close modal when tapping dark backdrop
+    document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // Re-position active capsule cleanly on screen rotation / resize
+    window.addEventListener('resize', () => {
+      updateMobileCapsule(state.activeTab);
+    });
+
+    // Boot
+    applyTheme();
+    initFirebaseApp();
+  </script>
+</body>
+</html>
